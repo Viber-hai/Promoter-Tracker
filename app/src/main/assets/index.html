@@ -1584,8 +1584,6 @@ function ptRenderHistory(){
  
 
  $("ptHistoryAchievementNumber").textContent=r.days?achievement.toFixed(1)+"%":"—";
- $("ptHistoryFill").style.width=Math.min(100,Math.max(0,achievement/INCENTIVE_RULES.totalAchievementCap*100))+"%";
- $("ptHistoryAchievement").textContent=r.days?achievement.toFixed(1)+"% official weighted achievement · categories capped at 120%, weighted 60/40, overall capped at 110%"+(r.openingIncluded?" · includes opening balance":"")+" · "+r.days+" day(s) recorded":"No recorded data for this period.";
  const detailRow=(name,value)=>'<div class="pt-detail-row"><span>'+escapeHTML(name)+'</span><strong>'+escapeHTML(String(value))+'</strong></div>';
  $("ptIncentiveDetails").innerHTML=incentiveVisible?'<div class="pt-incentive-highlight"><small>RECORDED EARNED INCENTIVE</small><strong>AED '+fmt(r.incentive)+'</strong></div>'+detailRow("Recorded per-unit subtotal","AED "+fmt(r.perUnit))+detailRow("KPI package when eligible","AED 600")+detailRow("Eligibility threshold","80% weighted achievement")+detailRow("Maximum payout","AED 10,000")+'<p class="pt-history-note">Below 80%: per-unit subtotal only. At or above 80%: (AED 600 + per-unit subtotal) × weighted achievement, subject to caps. Historical amounts reflect recorded changes, not recalculated monthly payroll.</p>':'<p class="pt-history-note">Incentive locked. Unlock with fingerprint on Home to view your payout.</p>';
  ptRenderModelDetails(r);
