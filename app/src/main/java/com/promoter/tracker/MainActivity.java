@@ -258,8 +258,10 @@ public class MainActivity extends FragmentActivity {
         });
     }
 
+    private static final java.util.concurrent.ExecutorService DRIVE_EXECUTOR = Executors.newSingleThreadExecutor();
+
     void runDriveTask(String action, String value) {
-        Executors.newSingleThreadExecutor().execute(() -> {
+        DRIVE_EXECUTOR.execute(() -> {
             try {
                 if (!DriveBackupManager.connected(this)) throw new Exception("Connect Google Drive first.");
                 if ("backup".equals(action)) {
