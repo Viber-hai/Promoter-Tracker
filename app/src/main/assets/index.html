@@ -288,6 +288,100 @@ body.pt-home-active #ptAnalytics{display:none!important}
 
 
 
+
+/* Approved mobile-first Analytics replacement. Scoped to Analytics; Home styles and calculations remain unchanged. */
+body.pt-analytics-active{background:#fff}
+body.pt-analytics-active #ptAnalytics{display:block;width:100%;max-width:470px;margin:0 auto;padding:16px 14px calc(100px + env(safe-area-inset-bottom));box-sizing:border-box;background:#fff;color:#17284b}
+#ptAnalytics .pt-new-head h1{margin:0;font-size:23px;line-height:1.15;letter-spacing:-.65px;font-weight:780;color:#17284b}
+#ptAnalytics .pt-new-head p{margin:4px 0 14px;font-size:11px;color:#7b8799}
+#ptAnalytics .pt-switch{display:flex;gap:3px;padding:3px;background:#f2f5f9;border-radius:10px}
+#ptAnalytics .pt-switch button{flex:1;border:0;border-radius:8px;background:transparent;color:#7b8799;padding:8px 4px;font-size:11px;font-weight:700}
+#ptAnalytics .pt-switch button.active{background:#fff;color:#1769df;box-shadow:0 1px 3px #10284c12}
+#ptAnalytics .pt-period{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+#ptAnalytics .pt-period button{border:1px solid #e8edf4;background:#fff;border-radius:10px;padding:7px 12px;color:#1769df;font-size:18px}
+#ptAnalytics .pt-period strong{font-size:13px;color:#17284b}
+#ptAnalytics .pt-new-hero{padding:16px;border:1px solid #e4eafa;border-radius:15px;background:linear-gradient(112deg,#f2f6ff,#f8f7ff);margin-bottom:10px}
+#ptAnalytics .pt-new-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ptAnalytics .pt-new-hero-grid>div+div{border-left:1px solid #dce5f3;padding-left:13px}
+#ptAnalytics .pt-new-hero-grid small{display:block;font-size:10px;color:#61718a;font-weight:700}
+#ptAnalytics .pt-new-hero-grid b{display:block;margin-top:4px;font-size:25px;line-height:1.2;letter-spacing:-.8px;color:#15356f;white-space:nowrap}
+#ptAnalytics #ptHeroAchievement{font-size:29px;color:#1769df}
+#ptAnalytics .pt-new-status{display:flex;align-items:center;gap:7px;margin-top:13px;background:#fff;border:1px solid #e5edf7;border-radius:9px;padding:8px 9px;font-size:10px;font-weight:700;color:#15965a}
+#ptAnalytics .pt-new-status i{width:16px;height:16px;border-radius:50%;background:#15965a;position:relative;flex:none}
+#ptAnalytics .pt-new-status i:after{content:"✓";position:absolute;inset:0;color:white;font-size:11px;font-style:normal;text-align:center;line-height:16px}
+#ptAnalytics .pt-new-caps{display:flex;gap:13px;flex-wrap:wrap;margin-top:9px;color:#7b8799;font-size:10px}
+#ptAnalytics .pt-new-caps b{color:#17284b}
+#ptAnalytics .pt-new-summary{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 4px;margin:10px 0;border:1px solid #e8edf4;border-radius:13px}
+#ptAnalytics .pt-new-summary>div{text-align:center;padding:0 3px;min-width:0}
+#ptAnalytics .pt-new-summary>div+div{border-left:1px solid #e8edf4}
+#ptAnalytics .pt-new-summary small{display:block;font-size:9px;color:#7b8799;margin-bottom:4px}
+#ptAnalytics .pt-new-summary b{font-size:12px;white-space:nowrap;letter-spacing:-.2px;color:#17284b}
+#ptAnalytics .pt-new-threshold{display:grid;grid-template-columns:104px 1fr;gap:13px;align-items:center;border:1px solid #e8edf4;border-radius:15px;padding:13px;margin-bottom:15px}
+#ptAnalytics .pt-new-ring{width:96px;height:96px;position:relative}
+#ptAnalytics .pt-new-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#ptAnalytics .pt-ring-track{fill:none;stroke:#eaf0f7;stroke-width:9}
+#ptAnalytics .pt-ring-value{fill:none;stroke:#15965a;stroke-width:9;stroke-linecap:round;stroke-dasharray:0 276}
+#ptAnalytics .pt-new-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#ptAnalytics .pt-new-ring b{font-size:18px;letter-spacing:-.5px}
+#ptAnalytics .pt-new-ring small{font-size:9px;color:#7b8799}
+#ptAnalytics .pt-threshold-copy h3{font-size:12px;margin:0 0 7px}
+#ptAnalytics .pt-threshold-copy p{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:10px;color:#40516b}
+#ptAnalytics .pt-threshold-copy p i{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#e9f8ef;color:#15965a;font-style:normal;font-size:10px;font-weight:800;flex:none}
+#ptAnalytics .pt-new-section-title{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
+#ptAnalytics .pt-new-section-title h2{font-size:13px;margin:0;font-weight:760;color:#17284b}
+#ptAnalytics .pt-new-section-title small{font-size:9px;color:#7b8799}
+#ptAnalytics .pt-new-categories .pt-category-performance{padding:13px;border:1px solid #e8edf4;border-radius:13px;background:#fff;margin:0 0 9px;box-shadow:none;color:#17284b}
+#ptAnalytics .pt-category-performance h3{font-size:12px;margin:0 0 8px}
+#ptAnalytics .pt-category-stat{padding:7px 0;border-bottom:1px solid #f0f3f7}
+#ptAnalytics .pt-category-stat small{font-size:10px;color:#7b8799}
+#ptAnalytics .pt-category-stat strong{font-size:12px;color:#17284b}
+#ptAnalytics .pt-category-performance .pt-history-progress{height:5px;background:#edf1f6;margin-top:10px}
+#ptAnalytics .pt-category-performance .pt-history-progress i{background:#1769df}
+#ptAnalytics .pt-category-raw{font-size:9px;color:#7b8799;margin-top:7px}
+#ptAnalytics .pt-new-two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#ptAnalytics .pt-new-panel{border:1px solid #e8edf4;border-radius:13px;background:#fff;padding:12px;min-width:0;color:#17284b;margin-bottom:10px;box-shadow:none}
+#ptAnalytics .pt-new-panel h3{font-size:12px;margin:0 0 10px;font-weight:750}
+#ptAnalytics .pt-detail-row{font-size:10px;padding:8px 0;border-bottom:1px solid #f0f3f7;gap:5px}
+#ptAnalytics .pt-detail-row span{color:#7b8799}
+#ptAnalytics .pt-detail-row strong{font-size:10px;white-space:nowrap;color:#17284b}
+#ptAnalytics .pt-incentive-highlight{background:#edf4ff;padding:9px;border-radius:8px;margin-bottom:8px}
+#ptAnalytics .pt-incentive-highlight small{font-size:9px}
+#ptAnalytics .pt-incentive-highlight strong{font-size:18px;color:#1769df;margin-top:3px}
+#ptAnalytics .pt-new-panel .pt-history-row{font-size:10px;padding:8px 0;border-bottom:1px solid #f0f3f7}
+#ptAnalytics .pt-new-panel .pt-history-row strong{font-size:10px;white-space:nowrap}
+#ptAnalytics .pt-history-note{font-size:9px;line-height:1.5;color:#7b8799;margin:8px 1px 0}
+#ptAnalytics .pt-new-chart{padding:13px}
+#ptAnalytics .pt-trend-chart{display:block;width:100%;height:auto;overflow:visible}
+#ptAnalytics .pt-trend-chart text{font-family:inherit;fill:#7b8799;font-size:9px}
+#ptAnalytics .pt-trend-chart .pt-trend-value{fill:#17284b;font-size:9px;font-weight:750}
+#ptAnalytics .pt-trend-chart .pt-trend-grid{stroke:#edf1f6;stroke-width:1;stroke-dasharray:3 4}
+#ptAnalytics .pt-trend-chart .pt-trend-line{fill:none;stroke:#8150d8;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+#ptAnalytics .pt-trend-chart .pt-trend-dot{fill:#fff;stroke:#8150d8;stroke-width:2}
+#ptAnalytics .pt-history-bars{min-height:125px;gap:7px}
+#ptAnalytics .pt-history-pair{height:96px}
+#ptAnalytics .pt-history-pair i{max-width:23px}
+#ptAnalytics .pt-unit-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:10px;border-bottom:1px solid #f0f3f7}
+#ptAnalytics .pt-unit-row span{display:flex;align-items:center;gap:7px}
+#ptAnalytics .pt-unit-row b{font-size:11px}
+#ptAnalytics .pt-unit-dot{width:8px;height:8px;border-radius:50%;background:#1769df}
+#ptAnalytics .pt-unit-dot.purple{background:#8150d8}
+#ptAnalytics .pt-unit-bar{height:7px;display:flex;overflow:hidden;border-radius:8px;background:#edf1f6;margin-top:9px}
+#ptAnalytics .pt-unit-bar i:first-child{background:#1769df}#ptAnalytics .pt-unit-bar i:last-child{background:#8150d8}
+#ptAnalytics .pt-new-fold{margin:9px 0;border:1px solid #e8edf4;border-radius:13px;background:#fff;box-shadow:none}
+#ptAnalytics .pt-new-fold>summary{padding:12px;font-size:12px}
+#ptAnalytics .pt-new-fold .pt-fold-icon{width:30px;height:30px;border-radius:9px;background:#edf4ff;color:#1769df;font-size:15px}
+#ptAnalytics .pt-new-fold .pt-fold-heading b{font-size:12px}
+#ptAnalytics .pt-new-fold .pt-fold-heading small{font-size:10px;color:#7b8799}
+#ptAnalytics .pt-new-fold .pt-fold-content{padding:12px;border-top:1px solid #e8edf4}
+#ptAnalytics .pt-model-search{border:1px solid #e2e8f0;background:#fff;color:#17284b;border-radius:9px;padding:10px}
+#ptAnalytics #ptModelFilters button{background:#f6f8fb;border:1px solid #e8edf4;color:#52627a;border-radius:18px;padding:7px 9px;font-size:10px}
+#ptAnalytics #ptModelFilters button.active{background:#1769df;color:#fff;border-color:#1769df}
+#ptAnalytics .pt-model-line{border-color:#edf1f5}
+#ptAnalytics .pt-model-line strong{font-size:11px}
+#ptAnalytics .pt-model-line small{font-size:10px;color:#78869a}
+#ptAnalytics .pt-new-footnote{margin:12px 2px 0}
+@media(max-width:360px){body.pt-analytics-active #ptAnalytics{padding-left:10px;padding-right:10px}#ptAnalytics .pt-new-hero-grid b{font-size:22px}#ptAnalytics #ptHeroAchievement{font-size:25px}#ptAnalytics .pt-new-two-col{grid-template-columns:1fr}#ptAnalytics .pt-new-threshold{grid-template-columns:94px 1fr;gap:9px}}
+
 </style>
 </head>
 <body>
@@ -341,119 +435,74 @@ body.pt-home-active #ptAnalytics{display:none!important}
 
 <button class="fab" id="add" type="button" aria-label="Add a model" title="Add a model">+</button>
 
-<section id="ptAnalytics" aria-label="Performance history">
- <div class="pt-analytics-head"><h1>Analytics</h1><p>Monthly sales &amp; incentive performance</p></div>
+<section id="ptAnalytics" aria-label="Analytics">
+ <div class="pt-new-head">
+  <div><h1>Analytics</h1><p>Monthly sales &amp; incentive performance</p></div>
+ </div>
  <div class="pt-switch" role="tablist" aria-label="History period">
   <button type="button" data-history-mode="daily">Daily</button>
   <button type="button" data-history-mode="monthly" class="active">Monthly</button>
   <button type="button" data-history-mode="yearly">Yearly</button>
  </div>
  <div class="pt-period"><button id="ptHistoryPrev" type="button" aria-label="Previous period">‹</button><strong id="ptHistoryLabel"></strong><button id="ptHistoryNext" type="button" aria-label="Next period">›</button></div>
- <div class="pt-history-card"><div class="pt-target-head"><small>OVERALL PERFORMANCE</small><div class="pt-main-metric"><span>Total target</span><b id="ptMainTarget">—</b></div><div class="pt-main-metric"><span>Total sales achieved</span><b id="ptHistorySales">—</b></div></div><div class="pt-history-grid">
-  
-  
-  <div class="pt-history-metric"><small>Units sold</small><b id="ptHistoryUnits">—</b></div>
-  <div class="pt-history-metric"><small>Achievement</small><b id="ptHistoryAchievementNumber">—</b></div>
- </div><div class="pt-history-progress"><i id="ptHistoryFill" style="width:0"></i></div><p id="ptHistoryAchievement" class="pt-history-note"></p></div>
- <style>
-.pt-main-metric{padding:10px 0;border-bottom:1px solid var(--line)}.pt-main-metric:last-child{border:0}.pt-main-metric span{display:block;color:var(--muted);font-size:12px}.pt-main-metric b{display:block;margin-top:6px;font-size:24px;color:var(--ink)}.pt-main-metric:nth-child(3) b{color:var(--red2)}.pt-history-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-category-performance{padding:15px;background:var(--glass-strong);border:1px solid var(--line);border-radius:18px;margin:10px 0;color:var(--ink)}.pt-category-performance h3{margin:0 0 12px;font-size:15px}.pt-category-stat{padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.pt-category-stat small{color:var(--muted)}.pt-category-stat strong{font-size:14px;text-align:right}.pt-category-performance .pt-history-progress{margin-top:12px}
-.pt-fold{margin:12px 0;border:1px solid var(--border,#e5e3e7);border-radius:15px;overflow:hidden;background:var(--card,#fff)}
-.pt-fold>summary{list-style:none;cursor:pointer;padding:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.pt-fold>summary::-webkit-details-marker{display:none}.pt-fold>summary:after{content:"⌄";font-size:21px;opacity:.6}.pt-fold[open]>summary:after{transform:rotate(180deg)}
-.pt-fold-content{padding:12px 14px;border-top:1px solid #9993}
-.pt-model-search{width:100%;box-sizing:border-box;padding:12px;border:1px solid #9995;border-radius:10px;background:transparent;color:inherit}
-.pt-model-line{padding:12px 0;border-bottom:1px solid #9993}.pt-model-line:last-child{border:0}
-.pt-model-line strong{display:block}.pt-model-line small{display:block;opacity:.75;margin-top:4px}
-.pt-model-line details{margin-top:8px}.pt-model-line details summary{cursor:pointer;font-size:12px}
 
-.pt-fold{background:var(--glass-strong);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);color:var(--ink)}
-.pt-fold>summary{display:flex;align-items:center;gap:12px;padding:16px;color:var(--ink)}.pt-fold>summary:after{content:none}
-.pt-fold-icon{width:36px;height:36px;flex-shrink:0;border-radius:12px;background:var(--soft);color:var(--red2);display:grid;place-items:center;font-size:19px}
-.pt-fold-heading{flex:1}.pt-fold-heading b{display:block;font-size:14px}.pt-fold-heading small{display:block;font-size:11px;color:var(--muted);margin-top:4px;font-weight:400}
-.pt-fold-arrow{font-size:22px;color:var(--muted);transition:transform .25s}.pt-fold[open] .pt-fold-arrow{transform:rotate(180deg)}
-.pt-fold-content{border-top:1px solid var(--line);color:var(--ink);padding:15px}
-.pt-model-search{background:var(--field);color:var(--ink);border:1px solid var(--field-border);padding:12px;border-radius:12px}
-#ptModelFilters button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:8px 10px;font-size:11px}
-#ptModelFilters button.active{background:var(--red);color:white;border-color:var(--red)}
-.pt-model-line{border-bottom:1px solid var(--line)}.pt-model-line small{color:var(--muted);opacity:1}
-.pt-model-line details summary{color:var(--red2);font-weight:700}.pt-model-line details small{display:block;background:var(--soft);padding:12px;border-radius:12px}
-.pt-target-head small{display:block;color:var(--muted);font-size:11px}.pt-target-head b{display:block;color:var(--red2);font-size:30px;margin:7px 0}
-.pt-category-targets{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.pt-category-targets>div{background:var(--soft);border-radius:13px;padding:12px;min-width:0}.pt-category-targets small{display:block;color:var(--muted);font-size:10px}.pt-category-targets b{display:block;margin-top:7px;font-size:15px;overflow-wrap:anywhere}
-.pt-history-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pt-history-metric{padding:10px}.pt-history-metric b{font-size:15px}
-.pt-detail-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.pt-detail-row:last-child{border:0}.pt-detail-row span{color:var(--muted)}.pt-detail-row strong{text-align:right}
-.pt-incentive-highlight{background:var(--soft);padding:15px;border-radius:14px;margin-bottom:9px}.pt-incentive-highlight small{display:block;color:var(--muted)}.pt-incentive-highlight strong{display:block;font-size:24px;color:var(--red2);margin-top:5px}
-.pt-bottom-nav{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;right:auto;width:auto;transform:translate(-50%,0);display:flex;gap:7px;padding:6px;background:var(--glass-strong);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);opacity:1;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s ease;will-change:transform,opacity}
-.pt-bottom-nav.pt-nav-hidden{transform:translate(-50%,calc(100% + 38px));opacity:0;pointer-events:none}
-.pt-bottom-nav button{min-width:110px;width:auto;border-radius:13px;padding:11px 15px;background:var(--soft);color:var(--muted)}.pt-bottom-nav button.active{background:var(--red);color:white}
-/* Mobile-first minimalist Analytics styling; Home styles remain untouched. */
-body.pt-analytics-active #ptAnalytics{width:100%;max-width:470px;padding:16px 14px calc(100px + env(safe-area-inset-bottom));background:#fff;color:#172746;box-sizing:border-box}
-body.pt-analytics-active{background:#fff}
-#ptAnalytics .pt-analytics-head h1{font-size:23px;letter-spacing:-.6px;font-weight:760;color:#172746}
-#ptAnalytics .pt-analytics-head p{font-size:11px;color:#78869a;margin:4px 0 14px}
-#ptAnalytics .pt-switch{background:#f3f6fa;border-radius:10px;padding:3px;gap:4px}
-#ptAnalytics .pt-switch button{font-size:11px;padding:8px 4px;border-radius:8px;color:#78869a}
-#ptAnalytics .pt-switch button.active{background:#fff;color:#1769df;box-shadow:0 1px 3px #14294a12}
-#ptAnalytics .pt-period{margin:12px 0}
-#ptAnalytics .pt-period button{border:1px solid #e9edf3;background:#fff;border-radius:10px;padding:7px 12px;color:#1769df}
-#ptAnalytics .pt-period strong{font-size:13px;color:#172746}
-#ptAnalytics .pt-history-card,#ptAnalytics .pt-fold,#ptAnalytics .pt-category-performance{background:#fff;border:1px solid #e9edf3;border-radius:13px;box-shadow:none;color:#172746}
-#ptAnalytics .pt-history-card{padding:13px;margin-bottom:10px}
-#ptAnalytics .pt-history-title{font-size:13px;font-weight:730;margin:16px 2px 8px;color:#172746}
-#ptAnalytics .pt-main-metric{padding:8px 0;border-color:#edf1f5}
-#ptAnalytics .pt-main-metric span{font-size:10px;color:#78869a}
-#ptAnalytics .pt-main-metric b{font-size:22px;color:#172746}
-#ptAnalytics .pt-main-metric:nth-child(3) b{color:#1769df}
-#ptAnalytics .pt-target-head small{font-size:10px;color:#78869a}
-#ptAnalytics .pt-history-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-#ptAnalytics .pt-history-metric{background:#f6f8fb;border-radius:10px;padding:10px}
-#ptAnalytics .pt-history-metric small{font-size:9px;color:#78869a;margin-bottom:4px}
-#ptAnalytics .pt-history-metric b{font-size:14px;color:#172746}
-#ptAnalytics .pt-history-progress{height:5px;background:#edf1f6;margin-top:10px}
-#ptAnalytics .pt-history-progress i{background:#1769df}
-#ptAnalytics .pt-fold{margin:9px 0;border-radius:13px}
-#ptAnalytics .pt-fold>summary{padding:13px;font-size:12px;gap:9px}
-#ptAnalytics .pt-fold-icon{width:30px;height:30px;border-radius:9px;background:#edf4ff;color:#1769df;font-size:16px}
-#ptAnalytics .pt-fold-heading b{font-size:12px}
-#ptAnalytics .pt-fold-heading small{font-size:10px;color:#78869a}
-#ptAnalytics .pt-fold-content{padding:12px;border-top:1px solid #e9edf3}
-#ptAnalytics .pt-category-performance{padding:12px;margin:8px 0}
-#ptAnalytics .pt-category-performance h3{font-size:12px;margin-bottom:8px}
-#ptAnalytics .pt-category-stat{padding:7px 0;border-color:#edf1f5}
-#ptAnalytics .pt-category-stat small{font-size:10px;color:#78869a}
-#ptAnalytics .pt-category-stat strong{font-size:12px}
-#ptAnalytics .pt-history-row{font-size:11px;padding:9px 0}
-#ptAnalytics .pt-history-note{font-size:10px;line-height:1.5;color:#78869a}
-#ptAnalytics .pt-detail-row{font-size:11px;padding:9px 0;border-color:#edf1f5}
-#ptAnalytics .pt-incentive-highlight{background:#edf4ff;border-radius:10px;padding:12px}
-#ptAnalytics .pt-incentive-highlight strong{font-size:21px;color:#1769df}
-#ptAnalytics .pt-model-search{border:1px solid #e2e8f0;background:#fff;border-radius:9px;padding:10px}
-#ptAnalytics #ptModelFilters button{background:#f6f8fb;border:1px solid #e9edf3;color:#52627a;border-radius:18px;padding:7px 9px;font-size:10px}
-#ptAnalytics #ptModelFilters button.active{background:#1769df;color:#fff;border-color:#1769df}
-#ptAnalytics .pt-model-line{border-color:#edf1f5}
-#ptAnalytics .pt-model-line strong{font-size:11px}
-#ptAnalytics .pt-model-line small{font-size:10px;color:#78869a}
-#ptAnalytics .pt-trend-chart{display:block;width:100%;height:auto;overflow:visible}
-#ptAnalytics .pt-trend-chart text{font-family:inherit;fill:#78869a;font-size:9px}
-#ptAnalytics .pt-trend-chart .pt-trend-value{fill:#172746;font-size:9px;font-weight:700}
-#ptAnalytics .pt-trend-chart .pt-trend-grid{stroke:#edf1f6;stroke-width:1;stroke-dasharray:3 4}
-#ptAnalytics .pt-trend-chart .pt-trend-line{fill:none;stroke:#8050d9;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-#ptAnalytics .pt-trend-chart .pt-trend-dot{fill:#fff;stroke:#8050d9;stroke-width:2}
-#ptAnalytics .pt-trend-legend{font-size:10px;color:#78869a;margin:7px 1px 0}
-@media(max-width:360px){body.pt-analytics-active #ptAnalytics{padding-left:11px;padding-right:11px}#ptAnalytics .pt-main-metric b{font-size:20px}}
+ <section class="pt-new-hero">
+  <div class="pt-new-hero-grid">
+   <div><small>TOTAL EARNINGS</small><b id="ptTotalEarnings">—</b></div>
+   <div><small>ACHIEVEMENT</small><b id="ptHeroAchievement">—</b></div>
+  </div>
+  <div class="pt-new-status" id="ptEligibilityStatus"><i></i><span>Incentive eligibility</span></div>
+  <div class="pt-new-caps"><span>Overall cap <b>110%</b></span><span>Maximum incentive <b>AED 10,000</b></span></div>
+ </section>
 
-</style>
+ <section class="pt-new-summary">
+  <div><small>Total sales</small><b id="ptHistorySales">—</b></div>
+  <div><small>Total target</small><b id="ptMainTarget">—</b></div>
+  <div><small>Total units</small><b id="ptHistoryUnits">—</b></div>
+ </section>
 
-<details class="pt-fold"><summary><span class="pt-fold-icon">◇</span><span class="pt-fold-heading"><b>Incentive calculation</b><small>Threshold, multiplier and total payout</small></span><span class="pt-fold-arrow">⌄</span></summary><div class="pt-fold-content" id="ptIncentiveDetails"></div></details>
-<details class="pt-fold" id="ptModelFold"><summary><span class="pt-fold-icon">▦</span><span class="pt-fold-heading"><b>Model-wise analytics</b><small>Sales and incentive contributions</small></span><span class="pt-fold-arrow">⌄</span></summary><div class="pt-fold-content">
-<input id="ptModelSearch" class="pt-model-search" placeholder="Search models…" aria-label="Search models">
-<div id="ptModelFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-<button type="button" data-pt-cat="all">All</button><button type="button" data-pt-cat="m">Handsets & tablets</button><button type="button" data-pt-cat="w">Audio & wearables</button><button type="button" data-pt-cat="sold">Sold only</button></div>
-<div id="ptModelRows"></div></div></details>
-<details class="pt-fold"><summary><span class="pt-fold-icon">★</span><span class="pt-fold-heading"><b>Top-selling models</b><small>Ranked by units sold</small></span><span class="pt-fold-arrow">⌄</span></summary><div class="pt-fold-content" id="ptTopModels"></div></details>
-<div class="pt-history-title">Achievement trend</div><div class="pt-history-card"><div id="ptAchievementTrend" aria-label="Weighted achievement trend"></div><p class="pt-trend-legend">Official weighted achievement · 60/40 category weights and company caps applied</p></div>
- <div class="pt-history-title">Sales vs Target</div><div class="pt-history-card"><div id="ptHistoryChart" class="pt-history-bars"></div><p class="pt-history-note">Light bars: target · Red bars: sales</p></div>
- <div class="pt-history-title">Category breakdown</div><div class="pt-history-card" id="ptHistoryCategories"></div>
- <p class="pt-history-note">Existing sales appear in the current month and year as an opening balance. Older daily sales cannot be reconstructed. New daily changes are tracked on this device; historical targets are saved automatically. This history is stored locally and is not yet included in existing backup files.</p>
+ <section class="pt-new-threshold">
+  <div class="pt-new-ring">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="pt-ring-track" cx="50" cy="50" r="44"/><circle class="pt-ring-value" id="ptThresholdRing" cx="50" cy="50" r="44"/></svg>
+   <div><b id="ptHistoryAchievementNumber">—</b><small>of target</small></div>
+  </div>
+  <div class="pt-threshold-copy"><h3>80% threshold</h3>
+   <p><i>✓</i><span id="ptThresholdReached">Achievement status</span></p>
+   <p><i>✓</i>KPI package: AED 600</p>
+   <p><i>✓</i>Per-unit incentive applied</p>
+   <p><i>✓</i>Official 60/40 formula</p>
+  </div>
+ </section>
+
+ <div class="pt-new-section-title"><h2>Category performance</h2><small>Weighted 60 / 40</small></div>
+ <div id="ptHistoryCategories" class="pt-new-categories"></div>
+
+ <div class="pt-new-section-title"><h2>Earnings &amp; products</h2></div>
+ <div class="pt-new-two-col">
+  <section class="pt-new-panel"><h3>Earnings breakdown</h3><div id="ptIncentiveDetails"></div></section>
+  <section class="pt-new-panel"><h3>Top selling products</h3><div id="ptTopModels"></div></section>
+ </div>
+
+ <div class="pt-new-section-title"><h2>Achievement trend</h2><small id="ptTrendPeriod"></small></div>
+ <section class="pt-new-panel pt-new-chart"><div id="ptAchievementTrend" aria-label="Weighted achievement trend"></div><p class="pt-history-note">Official weighted achievement · 60/40 category weights and company caps applied</p></section>
+
+ <div class="pt-new-section-title"><h2>Sales vs Target</h2></div>
+ <section class="pt-new-panel"><div id="ptHistoryChart" class="pt-history-bars"></div><p class="pt-history-note">Light bars: target · Red bars: sales</p></section>
+
+ <div class="pt-new-section-title"><h2>Units by category</h2></div>
+ <section class="pt-new-panel">
+  <div class="pt-unit-row"><span><i class="pt-unit-dot"></i>Mobile &amp; Tablet</span><b id="ptMobileUnits">—</b></div>
+  <div class="pt-unit-row"><span><i class="pt-unit-dot purple"></i>Wearable &amp; Audio</span><b id="ptWearableUnits">—</b></div>
+  <div class="pt-unit-bar"><i id="ptMobileUnitBar"></i><i id="ptWearableUnitBar"></i></div>
+ </section>
+
+ <details class="pt-fold pt-new-fold"><summary><span class="pt-fold-icon">▦</span><span class="pt-fold-heading"><b>Model-wise analytics</b><small>Search sales and incentive contributions</small></span><span class="pt-fold-arrow">⌄</span></summary><div class="pt-fold-content">
+  <input id="ptModelSearch" class="pt-model-search" placeholder="Search models…" aria-label="Search models">
+  <div id="ptModelFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+   <button type="button" data-pt-cat="all">All</button><button type="button" data-pt-cat="m">Handsets &amp; tablets</button><button type="button" data-pt-cat="w">Audio &amp; wearables</button><button type="button" data-pt-cat="sold">Sold only</button>
+  </div><div id="ptModelRows"></div>
+ </div></details>
+ <p class="pt-history-note pt-new-footnote">Existing sales appear as an opening balance where recorded. Older daily sales cannot be reconstructed. Historical trend points are shown only when saved history exists on this device.</p>
 </section>
 <nav class="pt-bottom-nav" aria-label="Main navigation">
  <button id="ptHomeTab" type="button" class="active" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-7v-7h-4v7H3z"/></svg>Home</button>
@@ -1484,29 +1533,29 @@ function ptRenderAchievementTrend(selectedDate){
  const host=$("ptAchievementTrend");if(!host)return;
  const points=[],count=ptMode==="daily"?7:ptMode==="monthly"?5:12;
  for(let i=0;i<count;i++){
-  const period=new Date(selectedDate);
-  let label="";
+  const period=new Date(selectedDate);let label="";
   if(ptMode==="daily"){period.setDate(period.getDate()-(count-i-1));label=period.toLocaleDateString(undefined,{day:"numeric",month:"short"});}
   else if(ptMode==="monthly"){period.setMonth(period.getMonth()-(count-i-1),1);label=period.toLocaleDateString(undefined,{month:"short"});}
   else{period.setMonth(i,1);label=period.toLocaleDateString(undefined,{month:"short"});}
   const sample=ptAggregate(ptMode==="daily"?"daily":"monthly",period);
   if(!sample.days)continue;
   const mr=sample.tm>0?100*sample.m/sample.tm:0,wr=sample.tw>0?100*sample.w/sample.tw:0;
-  const weighted=Math.min(INCENTIVE_RULES.totalAchievementCap,
+  const value=Math.min(INCENTIVE_RULES.totalAchievementCap,
    Math.min(INCENTIVE_RULES.categoryAchievementCap,mr)*INCENTIVE_RULES.mobileWeight+
    Math.min(INCENTIVE_RULES.categoryAchievementCap,wr)*INCENTIVE_RULES.wearableWeight);
-  points.push({label,value:weighted});
+  points.push({label,value});
  }
- if(!points.length){host.innerHTML='<p class="pt-history-note">Achievement trend will appear as daily sales history is recorded. Older daily results are not backfilled.</p>';return;}
- const W=320,H=150,left=18,right=302,top=23,bottom=116;
- const max=Math.max(110,...points.map(p=>p.value)),min=0;
- const coords=points.map((p,i)=>({x:points.length===1?160:left+(right-left)*i/(points.length-1),y:bottom-(p.value-min)/(max-min)*(bottom-top),...p}));
- let line="";if(coords.length===1)line="M "+coords[0].x+" "+coords[0].y;
- else{line="M "+coords[0].x+" "+coords[0].y;for(let i=1;i<coords.length;i++){const prev=coords[i-1],cur=coords[i],mid=(prev.x+cur.x)/2;line+=" C "+mid+" "+prev.y+", "+mid+" "+cur.y+", "+cur.x+" "+cur.y;}}
+ const trendLabel=$("ptTrendPeriod");if(trendLabel)trendLabel.textContent=ptMode==="daily"?"Recent days":ptMode==="monthly"?"Recent months":"Yearly";
+ if(!points.length){host.innerHTML='<p class="pt-history-note">Achievement trend will appear when saved sales history is available for this period.</p>';return;}
+ const W=320,H=150,left=18,right=302,top=24,bottom=116,max=Math.max(110,...points.map(p=>p.value));
+ const coords=points.map((p,i)=>({x:points.length===1?160:left+(right-left)*i/(points.length-1),y:bottom-(p.value/max)*(bottom-top),...p}));
+ let line="M "+coords[0].x+" "+coords[0].y;
+ for(let i=1;i<coords.length;i++){const a=coords[i-1],b=coords[i],mid=(a.x+b.x)/2;line+=" C "+mid+" "+a.y+", "+mid+" "+b.y+", "+b.x+" "+b.y;}
  const area=line+" L "+coords[coords.length-1].x+" "+bottom+" L "+coords[0].x+" "+bottom+" Z";
  const grid=[0,1,2].map(i=>'<line class="pt-trend-grid" x1="10" y1="'+(top+i*(bottom-top)/2)+'" x2="310" y2="'+(top+i*(bottom-top)/2)+'"/>').join("");
  const dots=coords.map(p=>'<circle class="pt-trend-dot" cx="'+p.x+'" cy="'+p.y+'" r="3.2"/><text class="pt-trend-value" x="'+p.x+'" y="'+Math.max(12,p.y-9)+'" text-anchor="middle">'+p.value.toFixed(1)+'%</text><text x="'+p.x+'" y="140" text-anchor="middle">'+escapeHTML(p.label)+'</text>').join("");
- host.innerHTML='<svg class="pt-trend-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Achievement trend chart"><defs><linearGradient id="ptTrendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8050d9" stop-opacity=".20"/><stop offset="100%" stop-color="#8050d9" stop-opacity=".015"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#ptTrendFill)"/><path class="pt-trend-line" d="'+line+'"/>'+dots+'</svg>';
+ host.innerHTML='<svg class="pt-trend-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Saved achievement trend"><defs><linearGradient id="ptTrendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8150d8" stop-opacity=".20"/><stop offset="100%" stop-color="#8150d8" stop-opacity=".015"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#ptTrendFill)"/><path class="pt-trend-line" d="'+line+'"/>'+dots+'</svg>';
+ if(points.length===1)host.insertAdjacentHTML("beforeend",'<p class="pt-history-note">One saved period is available. The connected trend will extend as more monthly history is recorded.</p>');
 }
 function ptRenderHistory(){
  ptCaptureHistory();
@@ -1517,6 +1566,16 @@ function ptRenderHistory(){
  $("ptMainTarget").textContent=r.days?"AED "+fmt(r.tm+r.tw):"—";
  $("ptHistorySales").textContent=r.days?fmt(r.sales):"—";
  $("ptHistoryUnits").textContent=r.days?fmt(r.units):"—";
+ $("ptTotalEarnings").textContent=incentiveVisible?"AED "+fmt(r.incentive):"Locked";
+ $("ptHeroAchievement").textContent=r.days?achievement.toFixed(1)+"%":"—";
+ $("ptThresholdReached").textContent=r.days?(achievement>=80?"80% reached":"Below 80% threshold"):"No recorded achievement";
+ $("ptEligibilityStatus").querySelector("span").textContent=r.days?(achievement>=80?"Official formula active (≥ 80%)":"Below 80% · per-unit incentive only"):"No recorded incentive data";
+ $("ptThresholdRing").style.strokeDasharray=(Math.min(110,Math.max(0,achievement))/110*276).toFixed(1)+" 276";
+ $("ptMobileUnits").textContent=fmt(Object.values(r.models).filter(v=>v.group==="m").reduce((n,v)=>n+(Number(v.units)||0),0))+" units";
+ $("ptWearableUnits").textContent=fmt(Object.values(r.models).filter(v=>v.group==="w").reduce((n,v)=>n+(Number(v.units)||0),0))+" units";
+ const mobileUnits=Object.values(r.models).filter(v=>v.group==="m").reduce((n,v)=>n+(Number(v.units)||0),0),wearUnits=Object.values(r.models).filter(v=>v.group==="w").reduce((n,v)=>n+(Number(v.units)||0),0),unitTotal=mobileUnits+wearUnits;
+ $("ptMobileUnitBar").style.width=(unitTotal?100*mobileUnits/unitTotal:0)+"%";
+ $("ptWearableUnitBar").style.width=(unitTotal?100*wearUnits/unitTotal:0)+"%";
  
  const mobileRaw=r.tm>0?100*r.m/r.tm:0;
  const wearableRaw=r.tw>0?100*r.w/r.tw:0;
@@ -1530,7 +1589,11 @@ function ptRenderHistory(){
  $("ptIncentiveDetails").innerHTML=incentiveVisible?'<div class="pt-incentive-highlight"><small>RECORDED EARNED INCENTIVE</small><strong>AED '+fmt(r.incentive)+'</strong></div>'+detailRow("Recorded per-unit subtotal","AED "+fmt(r.perUnit))+detailRow("KPI package when eligible","AED 600")+detailRow("Eligibility threshold","80% weighted achievement")+detailRow("Maximum payout","AED 10,000")+'<p class="pt-history-note">Below 80%: per-unit subtotal only. At or above 80%: (AED 600 + per-unit subtotal) × weighted achievement, subject to caps. Historical amounts reflect recorded changes, not recalculated monthly payroll.</p>':'<p class="pt-history-note">Incentive locked. Unlock with fingerprint on Home to view your payout.</p>';
  ptRenderModelDetails(r);
  ptRenderAchievementTrend(d);
- const cats=$("ptHistoryCategories");cats.innerHTML=r.days?[["Handsets & tablets",r.m,r.tm],["Audio & wearables",r.w,r.tw]].map(([name,sales,target])=>{const pct=target>0?100*sales/target:0;return '<div class="pt-category-performance"><h3>'+name+'</h3><div class="pt-category-stat"><small>Target</small><strong>AED '+fmt(target)+'</strong></div><div class="pt-category-stat"><small>Sales</small><strong>AED '+fmt(sales)+'</strong></div><div class="pt-category-stat"><small>Achievement</small><strong>'+(target>0?pct.toFixed(1)+'%':'—')+'</strong></div><div class="pt-history-progress"><i style="width:'+Math.min(100,Math.max(0,pct))+'%"></i></div></div>'}).join(""):'<p class="pt-history-note">No category history recorded.</p>';
+ const cats=$("ptHistoryCategories");
+ cats.innerHTML=r.days?[["Handsets & tablets",r.m,r.tm],["Audio & wearables",r.w,r.tw]].map(([name,sales,target])=>{
+  const raw=target>0?100*sales/target:0,capped=Math.min(INCENTIVE_RULES.categoryAchievementCap,raw),isWear=name==="Audio & wearables";
+  return '<div class="pt-category-performance"><h3>'+name+' <span style="color:#7b8799;font-weight:500">('+ (isWear?"40%":"60%") +')</span></h3><div class="pt-category-stat"><small>Sales</small><strong>AED '+fmt(sales)+'</strong></div><div class="pt-category-stat"><small>Target</small><strong>AED '+fmt(target)+'</strong></div><div class="pt-category-stat"><small>Achievement</small><strong>'+ (target>0?capped.toFixed(1)+'%':'—') +'</strong></div><div class="pt-history-progress"><i style="width:'+Math.min(100,Math.max(0,capped/INCENTIVE_RULES.categoryAchievementCap*100))+'%"></i></div>'+(raw>INCENTIVE_RULES.categoryAchievementCap?'<div class="pt-category-raw">Raw achievement '+raw.toFixed(1)+'% · company cap 120% applied</div>':'')+'</div>';
+ }).join(""):'<p class="pt-history-note">No category history recorded.</p>';
  const count=ptMode==="daily"?7:ptMode==="monthly"?4:12;
  let chart="";
  for(let i=0;i<count;i++){
