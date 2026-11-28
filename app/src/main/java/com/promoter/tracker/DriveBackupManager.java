@@ -47,26 +47,51 @@ final class DriveBackupManager {
     }
 
     private static byte[] request(Context context, String method, String url, byte[] body, String type) throws Exception {
-        String accessToken = token(context);
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        connection.setRequestMethod(method);
-        connection.setConnectTimeout(20000);
-        connection.setReadTimeout(30000);
-        connection.setRequestProperty("Authorization", "Bearer " + accessToken);
-        if (type != null) connection.setRequestProperty("Content-Type", type);
-        if (body != null) {
-            connection.setDoOutput(true);
-            connection.setFixedLengthStreamingMode(body.length);
-            try (OutputStream out = connection.getOutputStream()) { out.write(body); }
+        Exception lastError = null;
+        boolean safeToRetry = "GET".equals(method) || "DELETE".equals(method);
+        for (int attempt = 0; attempt < 3; attempt++) {
+            String accessToken = token(context);
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) new URL(url).openConnection();
+                connection.setRequestMethod(method);
+                connection.setConnectTimeout(25000);
+                connection.setReadTimeout(45000);
+                connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+                connection.setRequestProperty("Accept", "application/json, application/octet-stream");
+                if (type != null) connection.setRequestProperty("Content-Type", type);
+                if (body != null) {
+                    connection.setDoOutput(true);
+                    connection.setFixedLengthStreamingMode(body.length);
+                    try (OutputStream out = connection.getOutputStream()) { out.write(body); }
+                }
+                int status = connection.getResponseCode();
+                InputStream input = status >= 200 && status < 300 ? connection.getInputStream() : connection.getErrorStream();
+                byte[] response = input == null ? new byte[0] : readAll(input, 8 * 1024 * 1024);
+                if (status >= 200 && status < 300) return response;
+                String detail = new String(response, StandardCharsets.UTF_8);
+                IOException httpError = new IOException("Google Drive returned HTTP " + status + ". " + detail.substring(0, Math.min(240, detail.length())));
+                if (status == HttpURLConnection.HTTP_UNAUTHORIZED && attempt == 0) {
+                    GoogleAuthUtil.clearToken(context, accessToken);
+                    lastError = httpError;
+                    continue;
+                }
+                if (safeToRetry && attempt < 2 && (status == 408 || status == 429 || status == 500 || status == 502 || status == 503 || status == 504)) {
+                    lastError = httpError;
+                    Thread.sleep(700L * (attempt + 1));
+                    continue;
+                }
+                throw httpError;
+            } catch (IOException e) {
+                lastError = e;
+                if (!safeToRetry || attempt >= 2) throw e;
+                if (e.getMessage() != null && e.getMessage().startsWith("Google Drive returned HTTP ")) throw e;
+                Thread.sleep(700L * (attempt + 1));
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
         }
-        try {
-            int status = connection.getResponseCode();
-            InputStream input = status >= 200 && status < 300 ? connection.getInputStream() : connection.getErrorStream();
-            byte[] response = input == null ? new byte[0] : readAll(input, 8 * 1024 * 1024);
-            if (status < 200 || status >= 300) throw new IOException("Google Drive returned HTTP " + status + ". " +
-                    new String(response, StandardCharsets.UTF_8).substring(0, Math.min(240, new String(response, StandardCharsets.UTF_8).length())));
-            return response;
-        } finally { connection.disconnect(); }
+        throw lastError == null ? new IOException("Google Drive request failed. Please try again.") : lastError;
     }
 
     private static byte[] readAll(InputStream input, int limit) throws IOException {
