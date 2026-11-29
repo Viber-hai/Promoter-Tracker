@@ -464,6 +464,8 @@ body.pt-analytics-active #ptAnalytics{background:transparent;color:var(--ink);ma
 
 
 /* Final Analytics layout: standalone full-width trend and clean model list. */
+#ptAnalytics .pt-new-legacy-chart{display:none!important}
+
 #ptAnalytics .pt-new-bottom-grid{display:none!important}
 #ptAnalytics .pt-units-full{margin:0 0 20px}
 #ptAnalytics .pt-trend-full{width:100%;margin:18px 0 22px}
@@ -622,6 +624,7 @@ body.pt-analytics-active #ptAnalytics{background:transparent;color:var(--ink);ma
   <p class="pt-history-note">Official weighted achievement · 60/40 category weights and company caps applied. Only saved historical periods are plotted.</p>
  </section>
 
+ <section class="pt-new-legacy-chart" aria-hidden="true"><div id="ptHistoryChart" class="pt-history-bars"></div></section>
  <section class="pt-models-section">
   <div class="pt-new-section-title"><h2>Model-wise analytics</h2><small>Product performance</small></div>
   <div class="pt-models-shell">
