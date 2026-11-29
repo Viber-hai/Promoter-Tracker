@@ -1770,7 +1770,7 @@ function ptSetMainTab(tab){ptShowFloatingNav();
  window.scrollTo(0,0);
 }
 $("ptModelSearch").addEventListener("input",()=>ptRenderHistory());
-document.querySelectorAll("[data-pt-cat]").forEach(b=>b.addEventListener("click",()=>{ptModelCategory=b.dataset.ptCat;ptRenderHistory();}));
+document.querySelectorAll("[data-pt-cat]").forEach(b=>b.addEventListener("click",()=>{ptModelCategory=b.dataset.ptCat;document.querySelectorAll("[data-pt-cat]").forEach(x=>x.classList.toggle("active",x===b));ptRenderHistory();}));
 $("ptHomeTab").addEventListener("click",()=>ptSetMainTab("home"));
 $("ptAnalyticsTab").addEventListener("click",()=>ptSetMainTab("analytics"));
 document.querySelectorAll("[data-history-mode]").forEach(b=>b.addEventListener("click",()=>{ptMode=b.dataset.historyMode;ptOffset=0;ptRenderHistory();}));
