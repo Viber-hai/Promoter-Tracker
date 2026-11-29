@@ -462,6 +462,52 @@ body.pt-analytics-active #ptAnalytics{background:transparent;color:var(--ink);ma
  #ptAnalytics #ptHeroAchievement{font-size:25px}
 }
 
+
+/* Final Analytics layout: standalone full-width trend and clean model list. */
+#ptAnalytics .pt-new-bottom-grid{display:none!important}
+#ptAnalytics .pt-units-full{margin:0 0 20px}
+#ptAnalytics .pt-trend-full{width:100%;margin:18px 0 22px}
+#ptAnalytics .pt-trend-full .pt-new-section-title{margin-bottom:4px}
+#ptAnalytics .pt-trend-full-chart{width:100%;min-height:70px;padding:0;background:transparent;border:0;box-shadow:none}
+#ptAnalytics .pt-trend-full-chart .pt-trend-chart{display:block;width:100%;height:auto;max-width:none;overflow:visible}
+#ptAnalytics .pt-trend-chart text{font-family:inherit;fill:var(--muted);font-size:11px}
+#ptAnalytics .pt-trend-chart .pt-trend-value{fill:var(--ink);font-size:11px;font-weight:850}
+#ptAnalytics .pt-trend-chart .pt-trend-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+#ptAnalytics .pt-trend-chart .pt-trend-line{fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#ptAnalytics .pt-trend-chart .pt-trend-dot{fill:var(--glass-strong);stroke:var(--red);stroke-width:2.6}
+#ptAnalytics .pt-trend-full>.pt-history-note{margin:0 2px 0}
+#ptAnalytics .pt-models-section{margin-top:18px}
+#ptAnalytics .pt-models-shell{border:1px solid var(--line);border-radius:20px;background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden}
+#ptAnalytics .pt-models-tools{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:9px}
+#ptAnalytics .pt-model-search{width:100%;min-height:40px;border:1px solid var(--line);border-radius:11px;background:var(--glass-strong);color:var(--ink);padding:10px 12px;font:inherit;font-size:12px;outline:none}
+#ptAnalytics .pt-model-search:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.09)}
+#ptAnalytics .pt-model-filters{display:flex;gap:6px;flex-wrap:wrap}
+#ptAnalytics .pt-model-filters button{border:1px solid var(--line);border-radius:20px;background:var(--soft);color:var(--muted);padding:7px 10px;font-size:10px;font-weight:750}
+#ptAnalytics .pt-model-filters button.active{background:var(--red);border-color:var(--red);color:#fff}
+#ptAnalytics .pt-model-list{padding:0 12px}
+#ptAnalytics .pt-model-item{border-bottom:1px solid var(--line)}
+#ptAnalytics .pt-model-item:last-child{border-bottom:0}
+#ptAnalytics .pt-model-item>summary{display:grid;grid-template-columns:30px minmax(0,1fr) auto 14px;align-items:center;gap:9px;list-style:none;padding:11px 1px;cursor:pointer}
+#ptAnalytics .pt-model-item>summary::-webkit-details-marker{display:none}
+#ptAnalytics .pt-model-rank{width:27px;height:27px;border-radius:9px;background:rgba(200,16,46,.09);color:var(--red);display:grid;place-items:center;font-size:10px;font-weight:900}
+#ptAnalytics .pt-model-main{min-width:0}
+#ptAnalytics .pt-model-main strong{display:block;color:var(--ink);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ptAnalytics .pt-model-main small{display:block;margin-top:3px;color:var(--muted);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ptAnalytics .pt-model-units{text-align:right}
+#ptAnalytics .pt-model-units strong{display:block;color:var(--ink);font-size:12px;font-weight:900}
+#ptAnalytics .pt-model-units small{display:block;color:var(--muted);font-size:9px}
+#ptAnalytics .pt-model-chevron{color:var(--red);font-size:15px;transition:transform .18s}
+#ptAnalytics .pt-model-item[open] .pt-model-chevron{transform:rotate(180deg)}
+#ptAnalytics .pt-model-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);border-radius:12px;padding:10px;margin:0 0 10px 39px}
+#ptAnalytics .pt-model-detail-grid>div{min-width:0}
+#ptAnalytics .pt-model-detail-grid small{display:block;color:var(--muted);font-size:9px}
+#ptAnalytics .pt-model-detail-grid strong{display:block;color:var(--ink);font-size:10px;margin-top:3px;overflow-wrap:anywhere}
+#ptAnalytics .pt-model-empty{padding:14px}
+@media(max-width:370px){
+ #ptAnalytics .pt-model-item>summary{grid-template-columns:27px minmax(0,1fr) auto 12px;gap:7px}
+ #ptAnalytics .pt-model-detail-grid{margin-left:34px}
+}
+
 </style>
 </head>
 <body>
@@ -563,27 +609,34 @@ body.pt-analytics-active #ptAnalytics{background:transparent;color:var(--ink);ma
   <section class="pt-new-panel"><h3>Top selling products</h3><div id="ptTopModels"></div></section>
  </div>
 
- <div class="pt-new-bottom-grid">
-  <div class="pt-new-bottom-card">
-   <div class="pt-new-section-title"><h2>Achievement trend</h2><small id="ptTrendPeriod"></small></div>
-   <section class="pt-new-panel pt-new-chart"><div id="ptAchievementTrend" aria-label="Weighted achievement trend"></div><p class="pt-history-note">Official weighted achievement · 60/40 category weights and company caps applied</p></section>
+ <div class="pt-new-section-title"><h2>Units by category</h2><small id="ptUnitTotalLabel"></small></div>
+ <section class="pt-new-panel pt-units-full">
+  <div class="pt-unit-row"><span><i class="pt-unit-dot"></i>Mobile &amp; Tablet</span><b id="ptMobileUnits">—</b></div>
+  <div class="pt-unit-row"><span><i class="pt-unit-dot purple"></i>Wearable &amp; Audio</span><b id="ptWearableUnits">—</b></div>
+  <div class="pt-unit-bar"><i id="ptMobileUnitBar"></i><i id="ptWearableUnitBar"></i></div>
+ </section>
+
+ <section class="pt-trend-full">
+  <div class="pt-new-section-title"><h2>Achievement trend</h2><small id="ptTrendPeriod"></small></div>
+  <div id="ptAchievementTrend" class="pt-trend-full-chart" aria-label="Weighted achievement trend"></div>
+  <p class="pt-history-note">Official weighted achievement · 60/40 category weights and company caps applied. Only saved historical periods are plotted.</p>
+ </section>
+
+ <section class="pt-models-section">
+  <div class="pt-new-section-title"><h2>Model-wise analytics</h2><small>Product performance</small></div>
+  <div class="pt-models-shell">
+   <div class="pt-models-tools">
+    <input id="ptModelSearch" class="pt-model-search" placeholder="Search models…" aria-label="Search models">
+    <div id="ptModelFilters" class="pt-model-filters">
+     <button type="button" data-pt-cat="all" class="active">All products</button>
+     <button type="button" data-pt-cat="m">Mobile &amp; Tablet</button>
+     <button type="button" data-pt-cat="w">Wearables</button>
+     <button type="button" data-pt-cat="sold">Sold only</button>
+    </div>
+   </div>
+   <div id="ptModelRows" class="pt-model-list"></div>
   </div>
-  <div class="pt-new-bottom-card">
-   <div class="pt-new-section-title"><h2>Units by category</h2></div>
-   <section class="pt-new-panel">
-    <div class="pt-unit-row"><span><i class="pt-unit-dot"></i>Mobile &amp; Tablet</span><b id="ptMobileUnits">—</b></div>
-    <div class="pt-unit-row"><span><i class="pt-unit-dot purple"></i>Wearable &amp; Audio</span><b id="ptWearableUnits">—</b></div>
-    <div class="pt-unit-bar"><i id="ptMobileUnitBar"></i><i id="ptWearableUnitBar"></i></div>
-   </section>
-  </div>
- </div>
- <section class="pt-new-legacy-chart" aria-hidden="true"><div id="ptHistoryChart" class="pt-history-bars"></div></section>
- <details class="pt-fold pt-new-fold"><summary><span class="pt-fold-icon">▦</span><span class="pt-fold-heading"><b>Model-wise analytics</b><small>Search sales and incentive contributions</small></span><span class="pt-fold-arrow">⌄</span></summary><div class="pt-fold-content">
-  <input id="ptModelSearch" class="pt-model-search" placeholder="Search models…" aria-label="Search models">
-  <div id="ptModelFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-   <button type="button" data-pt-cat="all">All</button><button type="button" data-pt-cat="m">Handsets &amp; tablets</button><button type="button" data-pt-cat="w">Audio &amp; wearables</button><button type="button" data-pt-cat="sold">Sold only</button>
-  </div><div id="ptModelRows"></div>
- </div></details>
+ </section>
  <p class="pt-history-note pt-new-footnote">Existing sales appear as an opening balance where recorded. Older daily sales cannot be reconstructed. Historical trend points are shown only when saved history exists on this device.</p>
 </section>
 <nav class="pt-bottom-nav" aria-label="Main navigation">
@@ -1606,10 +1659,18 @@ function ptAggregate(mode,d){
  return r;
 }
 function ptRenderModelDetails(r){
- const q=($("ptModelSearch").value||"").toLowerCase().trim();
- const list=Object.entries(r.models).map(([id,v])=>({id,...v})).filter(v=>(ptModelCategory==="all"||ptModelCategory==="sold"&&v.units>0||v.group===ptModelCategory)&&v.name.toLowerCase().includes(q)).sort((a,b)=>b.units-a.units);
- $("ptModelRows").innerHTML=list.length?list.map(v=>'<div class="pt-model-line"><strong>'+escapeHTML(v.name)+'</strong><small>'+fmt(v.units)+' units · AED '+fmt(v.sales)+' sales · AED '+(incentiveVisible?fmt(v.perUnit):"••••••")+' model contribution</small><details><summary>Model details</summary><small>Sales: AED '+fmt(v.sales)+' · Units: '+fmt(v.units)+' · Per-unit incentive contribution: '+(incentiveVisible?"AED "+fmt(v.perUnit):"Locked — unlock incentive on Home")+'</small></details></div>').join(""):'<p class="pt-history-note">No model records for this selection. Model-wise tracking begins after this update; earlier daily breakdowns cannot be reconstructed.</p>';
- $("ptTopModels").innerHTML=Object.values(r.models).filter(v=>v.units>0).sort((a,b)=>b.units-a.units).slice(0,5).map((v,i)=>'<div class="pt-history-row"><span>'+(i+1)+'. '+escapeHTML(v.name)+'</span><strong>'+fmt(v.units)+' units</strong></div>').join("")||'<p class="pt-history-note">No model sales recorded.</p>';
+ const search=$("ptModelSearch");
+ const q=(search&&search.value||"").toLowerCase().trim();
+ const list=Object.entries(r.models).map(([id,v])=>({id,...v}))
+  .filter(v=>(ptModelCategory==="all"||ptModelCategory==="sold"&&Number(v.units)>0||v.group===ptModelCategory)&&String(v.name||"").toLowerCase().includes(q))
+  .sort((a,b)=>(Number(b.units)||0)-(Number(a.units)||0)||String(a.name||"").localeCompare(String(b.name||"")));
+ const rows=$("ptModelRows");
+ rows.innerHTML=list.length?list.map((v,i)=>{
+  const category=v.group==="m"?"Mobile & Tablet":"Wearable & Audio";
+  const incentive=incentiveVisible?"AED "+fmt(v.perUnit):"Locked";
+  return '<details class="pt-model-item"><summary><span class="pt-model-rank">'+(i+1)+'</span><span class="pt-model-main"><strong>'+escapeHTML(v.name)+'</strong><small>'+category+' · AED '+fmt(v.sales)+' sales</small></span><span class="pt-model-units"><strong>'+fmt(v.units)+'</strong><small>units sold</small></span><span class="pt-model-chevron" aria-hidden="true">⌄</span></summary><div class="pt-model-detail-grid"><div><small>Total sales</small><strong>AED '+fmt(v.sales)+'</strong></div><div><small>Units sold</small><strong>'+fmt(v.units)+'</strong></div><div><small>Category</small><strong>'+category+'</strong></div><div><small>Incentive contribution</small><strong>'+incentive+'</strong></div></div></details>';
+ }).join(""):'<p class="pt-history-note pt-model-empty">No model records for this selection. Model-wise tracking begins after this update; earlier daily breakdowns cannot be reconstructed.</p>';
+ $("ptTopModels").innerHTML=Object.values(r.models).filter(v=>Number(v.units)>0).sort((a,b)=>(Number(b.units)||0)-(Number(a.units)||0)).slice(0,5).map((v,i)=>'<div class="pt-history-row"><span>'+(i+1)+'. '+escapeHTML(v.name)+'</span><strong>'+fmt(v.units)+' units</strong></div>').join("")||'<p class="pt-history-note">No model sales recorded.</p>';
 }
 function ptRenderAchievementTrend(selectedDate){
  const host=$("ptAchievementTrend");if(!host)return;
@@ -1628,16 +1689,16 @@ function ptRenderAchievementTrend(selectedDate){
   points.push({label,value});
  }
  const trendLabel=$("ptTrendPeriod");if(trendLabel)trendLabel.textContent=ptMode==="daily"?"Recent days":ptMode==="monthly"?"Recent months":"Yearly";
- if(!points.length){host.innerHTML='<p class="pt-history-note">Achievement trend will appear when saved sales history is available for this period.</p>';return;}
- const W=320,H=150,left=18,right=302,top=24,bottom=116,max=Math.max(110,...points.map(p=>p.value));
- const coords=points.map((p,i)=>({x:points.length===1?160:left+(right-left)*i/(points.length-1),y:bottom-(p.value/max)*(bottom-top),...p}));
+ if(!points.length){host.innerHTML='<p class="pt-history-note">Achievement trend will appear when saved history is available for this period.</p>';return;}
+ const W=720,H=220,left=28,right=692,top=34,bottom=170,max=Math.max(110,...points.map(p=>p.value));
+ const coords=points.map((p,i)=>({x:points.length===1?W/2:left+(right-left)*i/(points.length-1),y:bottom-(p.value/max)*(bottom-top),...p}));
  let line="M "+coords[0].x+" "+coords[0].y;
  for(let i=1;i<coords.length;i++){const a=coords[i-1],b=coords[i],mid=(a.x+b.x)/2;line+=" C "+mid+" "+a.y+", "+mid+" "+b.y+", "+b.x+" "+b.y;}
  const area=line+" L "+coords[coords.length-1].x+" "+bottom+" L "+coords[0].x+" "+bottom+" Z";
- const grid=[0,1,2].map(i=>'<line class="pt-trend-grid" x1="10" y1="'+(top+i*(bottom-top)/2)+'" x2="310" y2="'+(top+i*(bottom-top)/2)+'"/>').join("");
- const dots=coords.map(p=>'<circle class="pt-trend-dot" cx="'+p.x+'" cy="'+p.y+'" r="3.2"/><text class="pt-trend-value" x="'+p.x+'" y="'+Math.max(12,p.y-9)+'" text-anchor="middle">'+p.value.toFixed(1)+'%</text><text x="'+p.x+'" y="140" text-anchor="middle">'+escapeHTML(p.label)+'</text>').join("");
- host.innerHTML='<svg class="pt-trend-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Saved achievement trend"><defs><linearGradient id="ptTrendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8150d8" stop-opacity=".20"/><stop offset="100%" stop-color="#8150d8" stop-opacity=".015"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#ptTrendFill)"/><path class="pt-trend-line" d="'+line+'"/>'+dots+'</svg>';
- if(points.length===1)host.insertAdjacentHTML("beforeend",'<p class="pt-history-note">One saved period is available. The connected trend will extend as more monthly history is recorded.</p>');
+ const grid=[0,1,2].map(i=>'<line class="pt-trend-grid" x1="16" y1="'+(top+i*(bottom-top)/2)+'" x2="704" y2="'+(top+i*(bottom-top)/2)+'"/>').join("");
+ const dots=coords.map(p=>'<circle class="pt-trend-dot" cx="'+p.x+'" cy="'+p.y+'" r="4.2"/><text class="pt-trend-value" x="'+p.x+'" y="'+Math.max(16,p.y-12)+'" text-anchor="middle">'+p.value.toFixed(1)+'%</text><text x="'+p.x+'" y="204" text-anchor="middle">'+escapeHTML(p.label)+'</text>').join("");
+ host.innerHTML='<svg class="pt-trend-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Saved achievement trend"><defs><linearGradient id="ptTrendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--red)" stop-opacity=".20"/><stop offset="100%" stop-color="var(--red)" stop-opacity=".015"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#ptTrendFill)"/><path class="pt-trend-line" d="'+line+'"/>'+dots+'</svg>';
+ if(points.length===1)host.insertAdjacentHTML("beforeend",'<p class="pt-history-note">One saved period is available. The connected trend will extend as more history is recorded.</p>');
 }
 function ptRenderHistory(){
  ptCaptureHistory();
@@ -1660,6 +1721,7 @@ function ptRenderHistory(){
  $("ptThresholdRing").style.strokeDasharray=(Math.min(110,Math.max(0,achievement))/110*276).toFixed(1)+" 276";
  $("ptMobileUnits").textContent=fmt(Object.values(r.models).filter(v=>v.group==="m").reduce((n,v)=>n+(Number(v.units)||0),0))+" units";
  $("ptWearableUnits").textContent=fmt(Object.values(r.models).filter(v=>v.group==="w").reduce((n,v)=>n+(Number(v.units)||0),0))+" units";
+ $("ptUnitTotalLabel").textContent=fmt(r.units)+" total units";
  const mobileUnits=Object.values(r.models).filter(v=>v.group==="m").reduce((n,v)=>n+(Number(v.units)||0),0),wearUnits=Object.values(r.models).filter(v=>v.group==="w").reduce((n,v)=>n+(Number(v.units)||0),0),unitTotal=mobileUnits+wearUnits;
  $("ptMobileUnitBar").style.width=(unitTotal?100*mobileUnits/unitTotal:0)+"%";
  $("ptWearableUnitBar").style.width=(unitTotal?100*wearUnits/unitTotal:0)+"%";
