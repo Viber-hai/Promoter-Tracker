@@ -769,7 +769,7 @@ function loadState(){
     tm:safeNum(parsed.tm??510300)||510300,
     tw:safeNum(parsed.tw??340200)||340200,
     rows:parsed.rows.map((m,i)=>({id:String(m.id||("restored-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
-    ts:parsed.ts||Date.now()
+    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null
    };
   }
   const preview=JSON.parse(localStorage.getItem("promoter-tracker-liquid-glass-preview-v2")||"null");
@@ -1271,7 +1271,7 @@ $("reset").addEventListener("click",()=>{
 });
 /* Backup & Restore: local JSON export/import; Drive actions remain clearly marked as requiring native setup. */
 const BACKUP_SETTINGS_KEY="ptt_backup_settings";
-function backupPayload(){return {app:"Promoter Tracker",version:1,createdAt:new Date().toISOString(),data:S};}
+function backupPayload(){return {app:"Promoter Tracker",version:1,createdAt:new Date().toISOString(),data:{...S,history:typeof ptHistory==="undefined"?S.history:ptHistory}};}
 function setBackupStatus(message){$("backupStatus").textContent="Last backup: "+message;}
 function loadBackupSettings(){
  try{
@@ -1404,7 +1404,7 @@ function validateBackup(parsed){
  const validAmount=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0;
  if(!validAmount(incoming.tm)||!validAmount(incoming.tw)||
   !incoming.rows.every(x=>x&&typeof x==="object"&&typeof x.n==="string"&&x.n.length<=250&&validAmount(x.r)&&validAmount(x.q)&&Number.isInteger(x.q)&&validAmount(x.u??0)&&(x.g==="m"||x.g==="w")))throw Error("Invalid tracker values in backup");
- return {tm:incoming.tm,tw:incoming.tw,rows:incoming.rows.map(x=>({n:x.n.trim()||"Model",r:x.r,u:x.u??0,q:x.q,g:x.g}))};
+ return {tm:incoming.tm,tw:incoming.tw,month:typeof incoming.month==="string"&&/^\d{4}-\d{2}$/.test(incoming.month)?incoming.month:null,history:incoming.history&&incoming.history.days&&typeof incoming.history.days==="object"?incoming.history:null,rows:incoming.rows.map((x,i)=>({id:String(x.id||("restored-"+i)),n:x.n.trim()||"Model",r:x.r,u:x.u??0,q:x.q,g:x.g}))};
 }
 function restoreBackupText(text){
  let incoming;
@@ -1417,7 +1417,8 @@ function restoreBackupText(text){
   S={...next,ts:Date.now()};
   data=S.rows.map((x,i)=>({...x,id:String(x.id||("restored-"+i))}));
   TARGETS.m=S.tm;TARGETS.w=S.tw;
-  syncNativeSnapshot();openI=-1;expandedId=null;setTab(g);
+  if(incoming.history){ptHistory=incoming.history;}else{ptHistory.baseline={...ptSnapshot(),date:ptDayKey(new Date())};S.month=ptDayKey(new Date()).slice(0,7);}
+  ptMonthRollover();ptCaptureHistory();syncNativeSnapshot();openI=-1;expandedId=null;setTab(g);
   recordBackupStatus("Imported from Drive/local backup · "+new Date().toLocaleString());
   $("restoreStatus").textContent="Success: backup imported and saved in this app.";
   toast("Backup imported successfully");return true;
@@ -1599,9 +1600,41 @@ window.onBackupFolderChanged=(kind,name)=>{const el=$(kind==="automatic"?"automa
 const PT_HISTORY_KEY="pt_performance_history_v1";
 let ptModelCategory="all";
 let ptHistory={days:{},baseline:null};
-try{const saved=JSON.parse(localStorage.getItem(PT_HISTORY_KEY)||"null");if(saved&&saved.days&&typeof saved.days==="object")ptHistory=saved;}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem(PT_HISTORY_KEY)||"null");if(saved&&saved.days&&typeof saved.days==="object")ptHistory=saved;if(S.history&&S.history.days)ptHistory=S.history;}catch(e){}
 const ptDayKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 function ptSnapshot(){const t=totals();return {sales:t.sales,units:t.units,incentive:t.incentive,perUnit:t.perUnitIncentive,m:t.m.sales,w:t.w.sales,tm:TARGETS.m,tw:TARGETS.w,models:Object.fromEntries(data.map(x=>[x.id,{name:x.n,group:x.g,units:Number(x.q)||0,sales:(Number(x.r)||0)*(Number(x.q)||0),perUnit:(Number(x.u)||0)*(Number(x.q)||0),rate:Number(x.u)||0}]))};}
+function ptMonthRollover(){
+ const now=new Date(),key=ptDayKey(now),month=key.slice(0,7),cur=ptSnapshot();
+ let active=S.month;
+ if(!active){
+  const candidates=Object.keys(ptHistory.days).filter(k=>k.slice(0,7)<month).sort();
+  const last=candidates[candidates.length-1]||ptHistory.opening?.date;
+  if(last&&last.slice(0,7)<month){
+   const d=new Date(last.slice(0,7)+"-15T12:00:00"),prior=ptAggregate("monthly",d);
+   const same=["sales","units","m","w","perUnit"].every(k=>Math.abs((prior[k]||0)-(cur[k]||0))<0.01);
+   if(same&&cur.units>0)active=last.slice(0,7);
+  }
+  if(!active){S.month=month;return false;}
+ }
+ if(active>=month)return false;
+ const oldState=S,oldData=data,oldHistory=ptHistory;
+ const history=JSON.parse(JSON.stringify(ptHistory));
+ const closing=active+"-01";
+ // Preserve a closing snapshot only if no historical record exists for this month.
+ if(!Object.keys(history.days).some(k=>k.startsWith(active))&&!String(history.opening?.date||"").startsWith(active)){
+  history.days[closing]={...cur};
+ }
+ data=data.map(x=>({...x,q:0}));
+ const zero=ptSnapshot();
+ history.baseline={...zero,date:key};
+ history.days[key]=history.days[key]||{sales:0,units:0,incentive:0,perUnit:0,m:0,w:0,tm:zero.tm,tw:zero.tw,models:{}};
+ const next={...S,month,ts:Date.now(),rows:data.map(x=>({...x})),history};
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}
+ catch(e){data=oldData;S=oldState;ptHistory=oldHistory;toast("Monthly reset postponed: storage unavailable");return false;}
+ S=next;ptHistory=history;
+ try{localStorage.setItem(PT_HISTORY_KEY,JSON.stringify(history));}catch(e){}
+ expandedId=null;openI=-1;incentiveVisible=false;syncNativeSnapshot();return true;
+}
 function ptCaptureHistory(){
  const now=new Date(),key=ptDayKey(now),cur=ptSnapshot(),old=ptHistory.baseline;
  if(!old){
@@ -1625,7 +1658,8 @@ function ptCaptureHistory(){
   ptHistory.days[key]=prior;
   ptHistory.baseline={...cur,date:key};
  }
- try{localStorage.setItem(PT_HISTORY_KEY,JSON.stringify(ptHistory));}catch(e){}
+ S.history=ptHistory;S.month=S.month||key.slice(0,7);
+ try{localStorage.setItem(PT_HISTORY_KEY,JSON.stringify(ptHistory));localStorage.setItem(STORAGE_KEY,JSON.stringify(S));}catch(e){}
 }
 let ptMode="monthly",ptOffset=0,ptCurrentTab="home";
 function ptPeriodDate(mode,offset){const d=new Date();if(mode==="daily")d.setDate(d.getDate()+offset);else if(mode==="monthly"){d.setDate(1);d.setMonth(d.getMonth()+offset);}else{d.setMonth(0,1);d.setFullYear(d.getFullYear()+offset);}return d;}
@@ -1779,7 +1813,13 @@ $("ptAnalyticsTab").addEventListener("click",()=>ptSetMainTab("analytics"));
 document.querySelectorAll("[data-history-mode]").forEach(b=>b.addEventListener("click",()=>{ptMode=b.dataset.historyMode;ptOffset=0;ptRenderHistory();}));
 $("ptHistoryPrev").addEventListener("click",()=>{ptOffset--;ptRenderHistory();});
 $("ptHistoryNext").addEventListener("click",()=>{if(ptOffset<0)ptOffset++;ptRenderHistory();});
-ptCaptureHistory();ptSetMainTab("home");
+ptMonthRollover();ptCaptureHistory();ptSetMainTab("home");
+function ptCheckMonth(){if(ptMonthRollover()){render();if(ptCurrentTab==="analytics")ptRenderHistory();}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)ptCheckMonth();});
+window.addEventListener("focus",ptCheckMonth);
+document.addEventListener("pointerdown",ptCheckMonth,true);
+document.addEventListener("keydown",ptCheckMonth,true);
+setInterval(ptCheckMonth,30000);
 </script>
 <script>
 try{setCategory(cat);syncChangelogIndicator();syncSecuritySettings();updateFabVisibility();}catch(e){console.error('Dashboard startup:',e);}
