@@ -769,7 +769,7 @@ function loadState(){
     tm:safeNum(parsed.tm??510300)||510300,
     tw:safeNum(parsed.tw??340200)||340200,
     rows:parsed.rows.map((m,i)=>({id:String(m.id||("restored-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
-    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null
+    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null,modelOrderMigration:parsed.modelOrderMigration||null
    };
   }
   const preview=JSON.parse(localStorage.getItem("promoter-tracker-liquid-glass-preview-v2")||"null");
