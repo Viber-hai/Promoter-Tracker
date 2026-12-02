@@ -27,7 +27,7 @@ final class UpdateManager {
     static final String CHANNEL = "promoter_app_updates";
     static final int READY_NOTIFICATION_ID = 7102;
     static final String ACTION_INSTALL_DOWNLOADED = "com.promoter.tracker.action.INSTALL_DOWNLOADED_UPDATE";
-    static final String RELEASES_API = "https://api.github.com/repos/Viber-hai/Promoter-Tracker/releases?per_page=100";
+    static final String RELEASES_API = "https://api.github.com/repos/Viber-hai/Promoter-Tracker/releases/latest";
     private UpdateManager() {}
 
     static JSONObject fetchLatestRelease() throws Exception {
@@ -42,16 +42,11 @@ final class UpdateManager {
             try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream()))) {
                 String line; while ((line = r.readLine()) != null) body.append(line);
             }
-            JSONArray releases = new JSONArray(body.toString());
-            JSONObject newest = null; int newestCode = -1;
-            for (int i = 0; i < releases.length(); i++) {
-                JSONObject release = releases.optJSONObject(i);
-                if (release == null || release.optBoolean("draft", false) || release.optBoolean("prerelease", false)) continue;
-                int versionCode = releaseVersionCode(release);
-                if (versionCode <= newestCode || !hasApkAsset(release)) continue;
-                newest = release; newestCode = versionCode;
+            JSONObject newest = new JSONObject(body.toString());
+            if (newest.optBoolean("draft", false) || newest.optBoolean("prerelease", false)
+                    || !hasApkAsset(newest) || releaseVersionCode(newest) < 0) {
+                throw new Exception("The latest published Promoter Tracker release does not contain a valid APK.");
             }
-            if (newest == null) throw new Exception("No published Promoter Tracker release with an APK was found.");
             return newest;
         } finally { c.disconnect(); }
     }
