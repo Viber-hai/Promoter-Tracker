@@ -749,7 +749,7 @@ body.pt-analytics-active #ptAnalytics{background:transparent;color:var(--ink);ma
 const STORAGE_KEY="ptt";
 const M=[["Mate X7",4999],["Mate 80 Pro",80],["Pura 90s Pro",100],["Pura 90s Pro Max",3999],["Pura 90s Pro Max 256",3499],["Pura 80",60],["Mate XT",150],["Nova 15 Max",1199],["Nova 14i",799],["Matepad 11.5",1299],["Matepad SE 11",774],["Matepad 11.5s",1799]];
 const W=[["GT6 Pro",20],["GT6",699],["Watch Buds",0],["GT7",899],["GT7 Pro",1299],["FIT5",599],["Watch Ultimate",3099],["Bank 11 Pro",249],["Freeclip 2s",749],["Freeclip 2",649],["SE2",74],["SE4",189],["SE3",139]];
-const INITIAL=[{"id":"m1","n":"Mate X7","r":4999,"u":0,"q":0,"g":"m"},{"id":"m2","n":"Mate 80 Pro","r":80,"u":0,"q":0,"g":"m"},{"id":"m3","n":"Pura 90s Pro","r":100,"u":0,"q":0,"g":"m"},{"id":"m4","n":"Pura 90s Pro Max","r":3999,"u":0,"q":0,"g":"m"},{"id":"m5","n":"Pura 90s Pro Max 256","r":3499,"u":0,"q":0,"g":"m"},{"id":"m6","n":"Pura 80","r":60,"u":0,"q":0,"g":"m"},{"id":"m7","n":"Mate XT","r":150,"u":0,"q":0,"g":"m"},{"id":"m8","n":"Nova 15 Max","r":1199,"u":0,"q":0,"g":"m"},{"id":"m9","n":"Nova 14i","r":799,"u":0,"q":0,"g":"m"},{"id":"m10","n":"Matepad 11.5","r":1299,"u":0,"q":0,"g":"m"},{"id":"m11","n":"Matepad SE 11","r":774,"u":0,"q":0,"g":"m"},{"id":"m12","n":"Matepad 11.5s","r":1799,"u":0,"q":0,"g":"m"},{"id":"w1","n":"GT6 Pro","r":20,"u":0,"q":0,"g":"w"},{"id":"w2","n":"GT6","r":699,"u":0,"q":0,"g":"w"},{"id":"w3","n":"Watch Buds","r":0,"u":0,"q":0,"g":"w"},{"id":"w4","n":"GT7","r":899,"u":0,"q":0,"g":"w"},{"id":"w5","n":"GT7 Pro","r":1299,"u":0,"q":0,"g":"w"},{"id":"w6","n":"FIT5","r":599,"u":0,"q":0,"g":"w"},{"id":"w7","n":"Watch Ultimate","r":3099,"u":0,"q":0,"g":"w"},{"id":"w8","n":"Bank 11 Pro","r":249,"u":0,"q":0,"g":"w"},{"id":"w9","n":"Freeclip 2s","r":749,"u":0,"q":0,"g":"w"},{"id":"w10","n":"Freeclip 2","r":649,"u":0,"q":0,"g":"w"},{"id":"w11","n":"SE2","r":74,"u":0,"q":0,"g":"w"},{"id":"w12","n":"SE4","r":189,"u":0,"q":0,"g":"w"},{"id":"w13","n":"SE3","r":139,"u":0,"q":0,"g":"w"}];
+const INITIAL=[{"id":"m1","n":"Nova 16s Pro","r":2499,"u":80,"q":0,"g":"m"},{"id":"m2","n":"Nova 16s","r":1799,"u":60,"q":0,"g":"m"},{"id":"m3","n":"Mate X7","r":4999,"u":120,"q":0,"g":"m"},{"id":"m4","n":"Nova 15 Max","r":1199,"u":25,"q":0,"g":"m"},{"id":"m5","n":"Pura 90s Pro Max","r":3999,"u":140,"q":0,"g":"m"},{"id":"m6","n":"Pura 90s Pro Max 256","r":3499,"u":140,"q":0,"g":"m"},{"id":"m7","n":"Matepad 11.5","r":1599,"u":25,"q":0,"g":"m"},{"id":"m8","n":"Matepad SE 11","r":774,"u":15,"q":0,"g":"m"},{"id":"w9","n":"Freeclip 2","r":649,"u":10,"q":0,"g":"w"},{"id":"w10","n":"Freebud Pro 5","r":599,"u":0,"q":0,"g":"w"},{"id":"w11","n":"D3","r":1599,"u":40,"q":0,"g":"w"},{"id":"w12","n":"GT7 Pro","r":1299,"u":40,"q":0,"g":"w"},{"id":"w13","n":"Band 11","r":179,"u":0,"q":0,"g":"w"},{"id":"w14","n":"GT7","r":899,"u":30,"q":0,"g":"w"},{"id":"w15","n":"FIT5","r":599,"u":15,"q":0,"g":"w"},{"id":"w16","n":"Freeclip 2s","r":749,"u":0,"q":0,"g":"w"}];
 const KEY={m:"tm",w:"tw"};
 const INCENTIVE_RULES={
  mobileWeight:0.60,wearableWeight:0.40,categoryAchievementCap:120,
@@ -1813,6 +1813,33 @@ $("ptAnalyticsTab").addEventListener("click",()=>ptSetMainTab("analytics"));
 document.querySelectorAll("[data-history-mode]").forEach(b=>b.addEventListener("click",()=>{ptMode=b.dataset.historyMode;ptOffset=0;ptRenderHistory();}));
 $("ptHistoryPrev").addEventListener("click",()=>{ptOffset--;ptRenderHistory();});
 $("ptHistoryNext").addEventListener("click",()=>{if(ptOffset<0)ptOffset++;ptRenderHistory();});
+const PT_MODEL_ORDER_MIGRATION="2026-12-02-preferred-order-v1";
+const PT_PREFERRED_MODEL_ORDER=[["m","Nova 16s Pro",2499,80],["m","Nova 16s",1799,60],["m","Mate X7",4999,120],["m","Nova 15 Max",1199,25],["m","Pura 90s Pro Max",3999,140],["m","Pura 90s Pro Max 256",3499,140],["m","Matepad 11.5",1599,25],["m","Matepad SE 11",774,15],["w","Freeclip 2",649,10],["w","Freebud Pro 5",599,0],["w","D3",1599,40],["w","GT7 Pro",1299,40],["w","Band 11",179,0],["w","GT7",899,30],["w","FIT5",599,15],["w","Freeclip 2s",749,0]];
+function ptApplyPreferredModelOrder(){
+ if(S.modelOrderMigration===PT_MODEL_ORDER_MIGRATION)return false;
+ const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"").trim();
+ const existing=data.slice(),used=new Set(),ordered=[];
+ for(const [group,name,price,rate] of PT_PREFERRED_MODEL_ORDER){
+  const found=existing.find(m=>m.g===group&&!used.has(m.id)&&norm(m.n)===norm(name));
+  if(found){used.add(found.id);ordered.push(found);}
+  else{
+   const slug=norm(name);
+   let id="default-"+group+"-"+slug,n=2;
+   while(existing.some(m=>m.id===id)||ordered.some(m=>m.id===id))id="default-"+group+"-"+slug+"-"+(n++);
+   ordered.push({id,n:name,r:price,u:rate,q:0,g:group});
+  }
+ }
+ // Keep every other existing/custom model after the preferred defaults, in its current relative order.
+ for(const m of existing)if(!used.has(m.id))ordered.push(m);
+ const next={...S,modelOrderMigration:PT_MODEL_ORDER_MIGRATION,tm:TARGETS.m,tw:TARGETS.w,rows:ordered.map(m=>({...m})) ,ts:Date.now()};
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
+ }catch(e){console.error("Preferred model order migration deferred; existing data unchanged.",e);return false;}
+ data=ordered;S=next;
+ try{syncNativeSnapshot();}catch(e){console.warn("Native snapshot sync deferred after model-order migration.",e);}
+ return true;
+}
+ptApplyPreferredModelOrder();
 ptMonthRollover();ptCaptureHistory();ptSetMainTab("home");
 function ptCheckMonth(){if(ptMonthRollover()){render();if(ptCurrentTab==="analytics")ptRenderHistory();}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)ptCheckMonth();});
