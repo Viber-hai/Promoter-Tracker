@@ -1894,15 +1894,19 @@ function ptSyncNorm(name){
 function ptSyncCategory(name){
  return /watch|fit|band|freebud|freeclip|freearc|buds|clip|ultimate|(^|[^a-z])gt\d|(^|[^a-z])d[23]([^a-z]|$)/i.test(String(name||""))?"w":"m";
 }
-function ptApplySalesSync(payload){
+function ptApplySalesSync(payload,nowDate){
  const days=payload&&typeof payload==="object"&&payload.days&&typeof payload.days==="object"?payload.days:null;
  if(!days)return [];
  if(!Array.isArray(S.appliedSyncDays))S.appliedSyncDays=[];
  const applied=new Set(S.appliedSyncDays),summaries=[];
+ const currentMonth=ptDayKey(nowDate||new Date()).slice(0,7);
  for(const day of Object.keys(days).sort()){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<PT_SALES_SYNC_FIRST_DAY||applied.has(day))continue;
+  const dayMonth=day.slice(0,7);
+  if(dayMonth>currentMonth)continue; // future month: leave unapplied until that month
   const counts=days[day];
   if(!counts||typeof counts!=="object"||Array.isArray(counts))continue;
+  const earlierMonth=dayMonth<currentMonth;
   const parts=[];
   for(const [modelName,rawCount] of Object.entries(counts)){
    const count=Math.floor(Number(rawCount));
@@ -1915,16 +1919,36 @@ function ptApplySalesSync(payload){
     while(data.some(m=>m.id===id))id="sync-"+key+"-"+(n++);
     row={id,n:String(modelName).slice(0,70),r:0,u:0,q:0,g:ptSyncCategory(modelName)};
     data.push(row);
-    parts.push(row.n+" ×"+count+" (new model added)");
+    parts.push(row.n+" \u00d7"+count+" (new model added)");
    }else{
-    parts.push(row.n+" ×"+count);
+    parts.push(row.n+" \u00d7"+count);
    }
-   row.q+=count;
+   if(earlierMonth){
+    // Month already rolled over: record in that day's history delta instead of
+    // current quantities, so December sales never land in January totals.
+    if(!ptHistory.days||typeof ptHistory.days!=="object")ptHistory.days={};
+    const entry=ptHistory.days[day]||{sales:0,units:0,incentive:0,perUnit:0,m:0,w:0,tm:TARGETS.m,tw:TARGETS.w,models:{}};
+    const sales=(Number(row.r)||0)*count,perUnit=(Number(row.u)||0)*count;
+    entry.sales=(Number(entry.sales)||0)+sales;
+    entry.units=(Number(entry.units)||0)+count;
+    entry.perUnit=(Number(entry.perUnit)||0)+perUnit;
+    entry[row.g==="w"?"w":"m"]=(Number(entry[row.g==="w"?"w":"m"])||0)+sales;
+    entry.tm=Number(entry.tm)||TARGETS.m;entry.tw=Number(entry.tw)||TARGETS.w;
+    entry.models=entry.models||{};
+    const mv=entry.models[row.id]||{units:0,sales:0,perUnit:0};
+    mv.units=(Number(mv.units)||0)+count;mv.sales=(Number(mv.sales)||0)+sales;mv.perUnit=(Number(mv.perUnit)||0)+perUnit;
+    mv.name=row.n;mv.group=row.g;mv.rate=Number(row.u)||0;
+    entry.models[row.id]=mv;
+    ptHistory.days[day]=entry;
+   }else{
+    row.q+=count;
+   }
   }
   S.appliedSyncDays.push(day);applied.add(day);
   if(parts.length){
    const label=new Date(day+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-   summaries.push("Synced "+label+": "+parts.join(", "));
+   const monthLabel=new Date(day+"T12:00:00").toLocaleDateString("en-GB",{month:"long"});
+   summaries.push(earlierMonth?"Synced "+label+" into "+monthLabel+" history: "+parts.join(", "):"Synced "+label+": "+parts.join(", "));
   }
  }
  return summaries;
