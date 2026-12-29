@@ -769,15 +769,15 @@ function loadState(){
     tm:safeNum(parsed.tm??510300)||510300,
     tw:safeNum(parsed.tw??340200)||340200,
     rows:parsed.rows.map((m,i)=>({id:String(m.id||("restored-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
-    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null,modelOrderMigration:parsed.modelOrderMigration||null,priceModelMigration:parsed.priceModelMigration||null
+    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null,modelOrderMigration:parsed.modelOrderMigration||null,priceModelMigration:parsed.priceModelMigration||null,appliedSyncDays:Array.isArray(parsed.appliedSyncDays)?parsed.appliedSyncDays.filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)):[]
    };
   }
   const preview=JSON.parse(localStorage.getItem("promoter-tracker-liquid-glass-preview-v2")||"null");
   if(preview&&Array.isArray(preview.models)){
-   return {tm:510300,tw:340200,rows:preview.models.map((m,i)=>({id:String(m.id||("migrated-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"}))};
+   return {tm:510300,tw:340200,appliedSyncDays:[],rows:preview.models.map((m,i)=>({id:String(m.id||("migrated-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"}))};
   }
  }catch(e){}
- return {tm:510300,tw:340200,rows:INITIAL.map(x=>({...x}))};
+ return {tm:510300,tw:340200,appliedSyncDays:[],rows:INITIAL.map(x=>({...x}))};
 }
 let S=loadState();
 let data=S.rows.map((m,i)=>({...m,id:String(m.id||("model-"+i))}));
@@ -785,6 +785,7 @@ let cat="m",g="m",only=false,incentiveVisible=false,toastTimer=null,expandedId=n
 const TARGETS={m:S.tm,w:S.tw};
 function saveData(){
  S.tm=TARGETS.m;S.tw=TARGETS.w;
+ if(!Array.isArray(S.appliedSyncDays))S.appliedSyncDays=[];
  S.rows=data.map(m=>({id:m.id,n:m.n,r:m.r,u:m.u,q:m.q,g:m.g}));
  S.ts=Date.now();
  ptCaptureHistory();
@@ -1238,7 +1239,8 @@ async function recoverNativeSnapshot(){
    tm:safeNum(recovered.tm??510300)||510300,
    tw:safeNum(recovered.tw??340200)||340200,
    rows:recovered.rows.map((m,i)=>({id:String(m.id||("recovered-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
-   ts:recoveredTime||Date.now()
+   ts:recoveredTime||Date.now(),
+   appliedSyncDays:Array.isArray(recovered.appliedSyncDays)?recovered.appliedSyncDays:(stored&&Array.isArray(stored.appliedSyncDays)?stored.appliedSyncDays:[])
   };
   S=next;data=next.rows.map(m=>({...m}));TARGETS.m=next.tm;TARGETS.w=next.tw;
   localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
@@ -1404,7 +1406,7 @@ function validateBackup(parsed){
  const validAmount=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0;
  if(!validAmount(incoming.tm)||!validAmount(incoming.tw)||
   !incoming.rows.every(x=>x&&typeof x==="object"&&typeof x.n==="string"&&x.n.length<=250&&validAmount(x.r)&&validAmount(x.q)&&Number.isInteger(x.q)&&validAmount(x.u??0)&&(x.g==="m"||x.g==="w")))throw Error("Invalid tracker values in backup");
- return {tm:incoming.tm,tw:incoming.tw,month:typeof incoming.month==="string"&&/^\d{4}-\d{2}$/.test(incoming.month)?incoming.month:null,history:incoming.history&&incoming.history.days&&typeof incoming.history.days==="object"?incoming.history:null,rows:incoming.rows.map((x,i)=>({id:String(x.id||("restored-"+i)),n:x.n.trim()||"Model",r:x.r,u:x.u??0,q:x.q,g:x.g}))};
+ return {appliedSyncDays:Array.isArray(incoming.appliedSyncDays)?incoming.appliedSyncDays.filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)):(Array.isArray(S.appliedSyncDays)?S.appliedSyncDays:[]),tm:incoming.tm,tw:incoming.tw,month:typeof incoming.month==="string"&&/^\d{4}-\d{2}$/.test(incoming.month)?incoming.month:null,history:incoming.history&&incoming.history.days&&typeof incoming.history.days==="object"?incoming.history:null,rows:incoming.rows.map((x,i)=>({id:String(x.id||("restored-"+i)),n:x.n.trim()||"Model",r:x.r,u:x.u??0,q:x.q,g:x.g}))};
 }
 function restoreBackupText(text){
  let incoming;
@@ -1860,6 +1862,81 @@ window.addEventListener("focus",ptCheckMonth);
 document.addEventListener("pointerdown",ptCheckMonth,true);
 document.addEventListener("keydown",ptCheckMonth,true);
 setInterval(ptCheckMonth,30000);
+
+// --- Daily sales sync (Muse publishes whole-shop Huawei counts nightly) ---
+// Source: sync/sales.json in the GitHub repo, {"days":{"YYYY-MM-DD":{"Model":count}}}.
+// Each published day is applied exactly once and recorded in S.appliedSyncDays.
+// First application wins: if a day's counts are later edited in the file, the
+// already-applied day is never re-applied, so quantities cannot double-count.
+const PT_SALES_SYNC_URL="https://raw.githubusercontent.com/Viber-hai/Promoter-Tracker/main/sync/sales.json";
+const PT_SALES_SYNC_FIRST_DAY="2026-12-29"; // earlier days were filled manually
+let ptSalesSyncLastAttempt=0,ptSalesSyncRunning=false;
+function ptSyncNorm(name){
+ let n=String(name||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+ n=n.replace(/^huawei/,"").replace(/^watch/,"");
+ n=n.replace(/freebuds/g,"freebud");
+ return n;
+}
+function ptSyncCategory(name){
+ return /watch|fit|band|freebud|freeclip|freearc|buds|clip|ultimate|(^|[^a-z])gt\d|(^|[^a-z])d[23]([^a-z]|$)/i.test(String(name||""))?"w":"m";
+}
+function ptApplySalesSync(payload){
+ const days=payload&&typeof payload==="object"&&payload.days&&typeof payload.days==="object"?payload.days:null;
+ if(!days)return [];
+ if(!Array.isArray(S.appliedSyncDays))S.appliedSyncDays=[];
+ const applied=new Set(S.appliedSyncDays),summaries=[];
+ for(const day of Object.keys(days).sort()){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<PT_SALES_SYNC_FIRST_DAY||applied.has(day))continue;
+  const counts=days[day];
+  if(!counts||typeof counts!=="object"||Array.isArray(counts))continue;
+  const parts=[];
+  for(const [modelName,rawCount] of Object.entries(counts)){
+   const count=Math.floor(Number(rawCount));
+   if(!modelName||!Number.isFinite(count)||count<=0)continue;
+   const key=ptSyncNorm(modelName);
+   let row=data.find(m=>ptSyncNorm(m.n)===key);
+   if(!row){
+    // Unknown model: create a row so the sale count is never lost.
+    let id="sync-"+key,n=2;
+    while(data.some(m=>m.id===id))id="sync-"+key+"-"+(n++);
+    row={id,n:String(modelName).slice(0,70),r:0,u:0,q:0,g:ptSyncCategory(modelName)};
+    data.push(row);
+    parts.push(row.n+" ×"+count+" (new model added)");
+   }else{
+    parts.push(row.n+" ×"+count);
+   }
+   row.q+=count;
+  }
+  S.appliedSyncDays.push(day);applied.add(day);
+  if(parts.length){
+   const label=new Date(day+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+   summaries.push("Synced "+label+": "+parts.join(", "));
+  }
+ }
+ return summaries;
+}
+async function ptSyncDailySales(force){
+ const now=Date.now();
+ if(ptSalesSyncRunning||(!force&&now-ptSalesSyncLastAttempt<5*60*1000))return;
+ ptSalesSyncRunning=true;ptSalesSyncLastAttempt=now;
+ try{
+  const response=await fetch(PT_SALES_SYNC_URL+"?t="+now,{cache:"no-store"});
+  if(!response.ok)return;
+  const before=Array.isArray(S.appliedSyncDays)?S.appliedSyncDays.length:0;
+  const summaries=ptApplySalesSync(await response.json());
+  if(summaries.length){
+   saveData();render();
+   toast(summaries.join(" · "));
+   clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),6000);
+  }else if(Array.isArray(S.appliedSyncDays)&&S.appliedSyncDays.length>before){
+   saveData(); // persist newly recorded (e.g. empty) days
+  }
+ }catch(e){/* Offline or unreachable: stay silent, retry on next open. */}
+ finally{ptSalesSyncRunning=false;}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)ptSyncDailySales(false);});
+window.addEventListener("focus",()=>ptSyncDailySales(false));
+ptSyncDailySales(true);
 </script>
 <script>
 try{setCategory(cat);syncChangelogIndicator();syncSecuritySettings();updateFabVisibility();}catch(e){console.error('Dashboard startup:',e);}
