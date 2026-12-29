@@ -769,7 +769,7 @@ function loadState(){
     tm:safeNum(parsed.tm??510300)||510300,
     tw:safeNum(parsed.tw??340200)||340200,
     rows:parsed.rows.map((m,i)=>({id:String(m.id||("restored-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
-    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null,modelOrderMigration:parsed.modelOrderMigration||null,priceModelMigration:parsed.priceModelMigration||null,se11PriceMigration:parsed.se11PriceMigration||null,appliedSyncDays:Array.isArray(parsed.appliedSyncDays)?parsed.appliedSyncDays.filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)):[]
+    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null,modelOrderMigration:parsed.modelOrderMigration||null,priceModelMigration:parsed.priceModelMigration||null,se11PriceMigration:parsed.se11PriceMigration||null,jan2027IncentiveMigration:parsed.jan2027IncentiveMigration||null,appliedSyncDays:Array.isArray(parsed.appliedSyncDays)?parsed.appliedSyncDays.filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)):[]
    };
   }
   const preview=JSON.parse(localStorage.getItem("promoter-tracker-liquid-glass-preview-v2")||"null");
@@ -1240,7 +1240,8 @@ async function recoverNativeSnapshot(){
    tw:safeNum(recovered.tw??340200)||340200,
    rows:recovered.rows.map((m,i)=>({id:String(m.id||("recovered-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
    ts:recoveredTime||Date.now(),
-   appliedSyncDays:Array.isArray(recovered.appliedSyncDays)?recovered.appliedSyncDays:(stored&&Array.isArray(stored.appliedSyncDays)?stored.appliedSyncDays:[])
+   appliedSyncDays:Array.isArray(recovered.appliedSyncDays)?recovered.appliedSyncDays:(stored&&Array.isArray(stored.appliedSyncDays)?stored.appliedSyncDays:[]),
+   jan2027IncentiveMigration:recovered.jan2027IncentiveMigration||(stored&&stored.jan2027IncentiveMigration)||null
   };
   S=next;data=next.rows.map(m=>({...m}));TARGETS.m=next.tm;TARGETS.w=next.tw;
   localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
@@ -1869,8 +1870,38 @@ function ptApplySe11PriceUpdate(){
  S=next;try{syncNativeSnapshot();}catch(e){console.warn("Native snapshot sync deferred.",e);}return true;
 }
 ptApplySe11PriceUpdate();
-ptMonthRollover();ptCaptureHistory();ptSetMainTab("home");
-function ptCheckMonth(){if(ptMonthRollover()){render();if(ptCurrentTab==="analytics")ptRenderHistory();}}
+// January 2027 incentives, approved 2026-12-29, effective 1 Jan 2027 only:
+// Pura X Max 150 (new model, RRP 6199), Mate X7 100, Pura 90s Pro 80
+// (new model, RRP 2699), Pura 90s Pro Max + 256 variant 120.
+// Date-gated: before 2027-01-01 this does nothing, so December incentives
+// and model list are unchanged. The INITIAL seed stays December-correct for
+// the same reason; fresh installs after 1 Jan get this via the migration.
+// Runs after ptMonthRollover() so December closes with December incentives.
+const PT_JAN2027_INCENTIVE_MIGRATION="2027-01-01-january-incentives-v1";
+function ptApplyJan2027Incentives(now){
+ if(S.jan2027IncentiveMigration===PT_JAN2027_INCENTIVE_MIGRATION)return false;
+ const d=now||new Date();
+ const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+ if(key<"2027-01-01")return false;
+ const norm=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+ const updates=new Map([["matex7",100],["pura90spromax",120],["pura90spromax256",120]]);
+ data.forEach(m=>{const k=norm(m.n);if(updates.has(k))m.u=updates.get(k);});
+ const additions=[
+  {keys:["puraxmax"],row:{id:"default-m-puraxmax",n:"Pura X Max",r:6199,u:150,q:0,g:"m"}},
+  {keys:["pura90spro","pura90pro"],row:{id:"default-m-pura90spro",n:"Pura 90s Pro",r:2699,u:80,q:0,g:"m"}}
+ ];
+ for(const a of additions){
+  const existing=data.find(m=>a.keys.includes(norm(m.n)));
+  if(existing)existing.u=a.row.u;else data.push({...a.row});
+ }
+ const next={...S,jan2027IncentiveMigration:PT_JAN2027_INCENTIVE_MIGRATION,tm:TARGETS.m,tw:TARGETS.w,rows:data.map(m=>({...m})),ts:Date.now()};
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}catch(e){console.error("January incentive migration postponed; existing data unchanged.",e);return false;}
+ S=next;try{syncNativeSnapshot();}catch(e){console.warn("Native snapshot sync deferred.",e);}
+ try{toast("January incentives updated");}catch(e){}
+ return true;
+}
+ptMonthRollover();ptApplyJan2027Incentives();ptCaptureHistory();ptSetMainTab("home");
+function ptCheckMonth(){const rolled=ptMonthRollover();const jan=ptApplyJan2027Incentives();if(rolled||jan){render();if(ptCurrentTab==="analytics")ptRenderHistory();}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)ptCheckMonth();});
 window.addEventListener("focus",ptCheckMonth);
 document.addEventListener("pointerdown",ptCheckMonth,true);
