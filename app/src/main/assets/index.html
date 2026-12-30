@@ -769,7 +769,7 @@ function loadState(){
     tm:safeNum(parsed.tm??510300)||510300,
     tw:safeNum(parsed.tw??340200)||340200,
     rows:parsed.rows.map((m,i)=>({id:String(m.id||("restored-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
-    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null,modelOrderMigration:parsed.modelOrderMigration||null,priceModelMigration:parsed.priceModelMigration||null,se11PriceMigration:parsed.se11PriceMigration||null,jan2027IncentiveMigration:parsed.jan2027IncentiveMigration||null,appliedSyncDays:Array.isArray(parsed.appliedSyncDays)?parsed.appliedSyncDays.filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)):[]
+    ts:parsed.ts||Date.now(),month:parsed.month||null,history:parsed.history||null,modelOrderMigration:parsed.modelOrderMigration||null,priceModelMigration:parsed.priceModelMigration||null,se11PriceMigration:parsed.se11PriceMigration||null,jan2027IncentiveMigration:parsed.jan2027IncentiveMigration||null,jan2027PriceMigration:parsed.jan2027PriceMigration||null,appliedSyncDays:Array.isArray(parsed.appliedSyncDays)?parsed.appliedSyncDays.filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)):[]
    };
   }
   const preview=JSON.parse(localStorage.getItem("promoter-tracker-liquid-glass-preview-v2")||"null");
@@ -1241,7 +1241,8 @@ async function recoverNativeSnapshot(){
    rows:recovered.rows.map((m,i)=>({id:String(m.id||("recovered-"+i)),n:String(m.n||"Untitled model").slice(0,70),r:safeNum(m.r),u:safeNum(m.u),q:Math.floor(safeNum(m.q)),g:m.g==="w"?"w":"m"})),
    ts:recoveredTime||Date.now(),
    appliedSyncDays:Array.isArray(recovered.appliedSyncDays)?recovered.appliedSyncDays:(stored&&Array.isArray(stored.appliedSyncDays)?stored.appliedSyncDays:[]),
-   jan2027IncentiveMigration:recovered.jan2027IncentiveMigration||(stored&&stored.jan2027IncentiveMigration)||null
+   jan2027IncentiveMigration:recovered.jan2027IncentiveMigration||(stored&&stored.jan2027IncentiveMigration)||null,
+   jan2027PriceMigration:recovered.jan2027PriceMigration||(stored&&stored.jan2027PriceMigration)||null
   };
   S=next;data=next.rows.map(m=>({...m}));TARGETS.m=next.tm;TARGETS.w=next.tw;
   localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
@@ -1900,8 +1901,30 @@ function ptApplyJan2027Incentives(now){
  try{toast("January incentives updated");}catch(e){}
  return true;
 }
-ptMonthRollover();ptApplyJan2027Incentives();ptCaptureHistory();ptSetMainTab("home");
-function ptCheckMonth(){const rolled=ptMonthRollover();const jan=ptApplyJan2027Incentives();if(rolled||jan){render();if(ptCurrentTab==="analytics")ptRenderHistory();}}
+// January 2027 RRP updates, approved 2026-12-30, effective 1 Jan 2027 only:
+// Nova 16s Pro 2499 -> 2399, Nova 16s 1799 -> 1699 (12GB+256GB variants;
+// tracker rows carry no storage suffix). Separate flag from the January
+// incentive migration so this still applies if that already ran. Date-gated:
+// before 2027-01-01 this does nothing, so December RRPs are unchanged; the
+// INITIAL seed stays December-correct and fresh installs after 1 Jan get
+// these prices via this migration. Only these two rows' prices change.
+const PT_JAN2027_PRICE_MIGRATION="2027-01-01-january-nova-prices-v1";
+function ptApplyJan2027Prices(now){
+ if(S.jan2027PriceMigration===PT_JAN2027_PRICE_MIGRATION)return false;
+ const d=now||new Date();
+ const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+ if(key<"2027-01-01")return false;
+ const norm=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+ const prices=new Map([["nova16spro",2399],["nova16s",1699]]);
+ data.forEach(m=>{const k=norm(m.n);if(prices.has(k))m.r=prices.get(k);});
+ const next={...S,jan2027PriceMigration:PT_JAN2027_PRICE_MIGRATION,tm:TARGETS.m,tw:TARGETS.w,rows:data.map(m=>({...m})),ts:Date.now()};
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}catch(e){console.error("January price migration postponed; existing data unchanged.",e);return false;}
+ S=next;try{syncNativeSnapshot();}catch(e){console.warn("Native snapshot sync deferred.",e);}
+ try{toast("January prices updated");}catch(e){}
+ return true;
+}
+ptMonthRollover();ptApplyJan2027Incentives();ptApplyJan2027Prices();ptCaptureHistory();ptSetMainTab("home");
+function ptCheckMonth(){const rolled=ptMonthRollover();const jan=ptApplyJan2027Incentives();const janPrices=ptApplyJan2027Prices();if(rolled||jan||janPrices){render();if(ptCurrentTab==="analytics")ptRenderHistory();}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)ptCheckMonth();});
 window.addEventListener("focus",ptCheckMonth);
 document.addEventListener("pointerdown",ptCheckMonth,true);
